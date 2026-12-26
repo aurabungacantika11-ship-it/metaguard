@@ -159,6 +159,12 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;display:flex;flex-d
 @keyframes turun{from{opacity:0;transform:translateY(-10px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
 @keyframes pop{from{transform:scale(0)}70%{transform:scale(1.4)}to{transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.head{justify-content:space-between}
+.teksKepala{min-width:0;flex:1}
+.ilus{width:110px;height:110px;animation:apung 4s ease-in-out infinite}
+@media(max-width:420px){.ilus{width:96px;height:96px}}
+@keyframes apung{50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion: reduce){.ilus{animation:none!important}}
 </style>
 </head>
 <body>
@@ -256,6 +262,18 @@ const IKON={
   hasil:[garis('M6 3h9l4 4v14H6zM9 13l2 2 4-4')]
 };
 const YAKIN=[['Sangat yakin','#cff2e4','M18 34q10 11 20 0'],['Yakin','#e2f5c6','M21 35q7 7 14 0'],['Netral','#ffe3cc','M20 37h16'],['Ragu','#e4e0fa','M20 37q4-5 8 0t8 0'],['Tidak yakin','#fbdde8','M20 40q8-9 16 0']];
+const ungu='#7a5cc7',hijau='#1f8a6a',coklat='#b06a22',merah='#c2456b';
+const g=(d,c,isi)=>['path',{d,fill:isi||'none',stroke:c,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'}];
+const o=(cx,cy,r,c,isi)=>['circle',{cx,cy,r,fill:isi||'none',stroke:c,'stroke-width':2}];
+const ILUS={
+  draf:[g('M22 12h38l16 16v60H22z','#1F6F6B','#fff'),g('M60 12v16h16','#1F6F6B','#e2f2ee'),g('M32 40h28M32 52h32M32 64h18','#9bc9c0'),g('M56 82l4-13 24-24 9 9-24 24z',coklat,'#ffe9d2')],
+  m1:[g('M14 24h40a6 6 0 016 6v22a6 6 0 01-6 6H14a6 6 0 01-6-6V30a6 6 0 016-6z',ungu,'#ece7fd'),g('M46 52h40a6 6 0 016 6v22a6 6 0 01-6 6H46a6 6 0 01-6-6V58a6 6 0 016-6z',ungu,'#fff'),g('M18 36h24M18 46h16M52 68h28M52 76h18',ungu),g('M68 22c10 0 16 6 16 16M80 34l4 5 5-4',ungu)],
+  m2:[g('M14 84h72',hijau),g('M20 84V58h12v26M40 84V40h12v44M60 84V66h12v18',hijau,'#d9f3e6'),o(66,34,17,hijau,'#fff'),g('M78 46l12 12',hijau),g('M58 38l6-7 5 4 7-8',hijau)],
+  m3:[g('M14 18h44a8 8 0 018 8v18a8 8 0 01-8 8H34L22 62v-10h-8a8 8 0 01-8-8V26a8 8 0 018-8z',coklat,'#ffe9d2'),g('M46 50h40a8 8 0 018 8v16a8 8 0 01-8 8h-6v10L68 82H46a8 8 0 01-8-8V58a8 8 0 018-8z',coklat,'#fff'),g('M20 30h30M20 40h18M50 62h30M50 70h18',coklat)],
+  m4:[g('M50 14v10',merah),o(50,11,4,merah,'#fde0ea'),g('M28 24h44a12 12 0 0112 12v24a12 12 0 01-12 12H28a12 12 0 01-12-12V36a12 12 0 0112-12z',merah,'#fde0ea'),o(37,45,4,merah,merah),o(63,45,4,merah,merah),g('M39 59q11 9 22 0',merah),g('M34 72v10h32V72',merah,'#fff'),g('M84 58c9-2 10-12 8-20',merah)],
+  hasil:[g('M22 10h56v80H22z','#1F6F6B','#fff'),g('M34 30h32M34 42h32M34 54h18','#9bc9c0'),o(66,70,18,'#1F6F6B','#d9f3e6'),g('M58 70l6 6 11-12','#1F6F6B')]
+};
+const ilus=k=>{const e=svg(ILUS[k],'0 0 100 100');e.setAttribute('class','ilus');return e};
 function wajah(k,judul){
   return h('section',{className:'panel'},h('h3',null,judul),h('p',{className:'mute'},'Opsional. Ini bukan skor, hanya catatan untukmu sendiri.'),
     h('div',{className:'faces',role:'group','aria-label':judul},YAKIN.map((y,i)=>h('button',{type:'button','data-f':'yakin'+k+i,'aria-pressed':String(yakin[k]===i),onclick:()=>{yakin[k]=yakin[k]===i?null:i;render()}},
@@ -285,8 +303,7 @@ function kaki(i){
   return h('div',{className:'row end'},h('button',{className:'btn alt',onclick:()=>go(S.step-1)},'Kembali'),
     h('button',{className:'btn',id:'lanjut',disabled:!siap(i),onclick:()=>go(S.step+1)},i===3?'Lihat lembar hasil':'Lanjut'));
 }
-const ikon=k=>h('div',{className:'ic'},svg(IKON[k]));
-const kepala=i=>[h('div',{className:'head d'+i},ikon('m'+(i+1)),h('div',null,h('span',{className:'kode'},DIM[i].c),h('h2',{tabIndex:-1},DIM[i].c+'. '+DIM[i].t),h('p',{className:'mute'},DIM[i].f)))];
+const kepala=i=>[h('div',{className:'head d'+i},h('div',{className:'teksKepala'},h('span',{className:'kode'},DIM[i].c),h('h2',{tabIndex:-1},DIM[i].c+'. '+DIM[i].t),h('p',{className:'mute'},DIM[i].f)),ilus('m'+(i+1)))];
 const centang=(v,label,fn,kunci)=>h('label',{className:'check'},h('input',{type:'checkbox',checked:v,'data-f':kunci||label,onchange:e=>fn(e.target.checked)}),h('span',null,label));
 function takAda(i,apa){
   return centang(S.na[i],'Draf ini memang tidak memuat '+apa+' (lewati skor)',v=>{S.na[i]=v;if(v)S.skor[i]=null;render()});
@@ -412,7 +429,7 @@ function hasil(){
   const salin=h('button',{className:'btn',onclick:async()=>{try{await navigator.clipboard.writeText(laporan());salin.textContent='Tersalin'}catch(e){salin.textContent='Gagal, pakai Cetak'}}},'Salin lembar');
   const arsip=h('button',{className:'btn alt',onclick:()=>{const r=daftarRiwayat();r.unshift({w:new Date().toLocaleString('id-ID'),isi:laporan()});
     arsip.textContent=tulis('riwayat',JSON.stringify(r.slice(0,20)))?'Tersimpan di Riwayat':'Gagal menyimpan';arsip.disabled=true}},'Simpan ke Riwayat');
-  return [h('h2',{tabIndex:-1},'Lembar hasil'),h('p',{className:'mute'},'Sengaja tanpa skor total atau cap "lolos". Lihat tiap dimensi.'),h('table',null,h('tbody',null,rows)),
+  return [h('div',{className:'head'},h('div',{className:'teksKepala'},h('h2',{tabIndex:-1},'Lembar hasil'),h('p',{className:'mute'},'Sengaja tanpa skor total atau cap "lolos". Lihat tiap dimensi.')),ilus('hasil')),h('table',null,h('tbody',null,rows)),
     wajah(1,'Sekarang, seberapa yakin kamu dengan drafmu?'),h('h3',{style:'margin-top:18px'},'Sebelum dikumpulkan'),sisa.length?h('ul',null,sisa.map(s=>h('li',null,s))):h('p',null,'Tidak ada butir yang tertinggal di daftar.'),
     h('div',{className:'row end noprint'},h('button',{className:'btn alt',onclick:()=>go(4)},'Kembali'),salin,arsip,h('button',{className:'btn alt',onclick:()=>print()},'Cetak / PDF'),
       h('button',{className:'link',onclick:()=>{if(confirm('Hapus semua isian dan mulai draf baru?')){reset();yakin=[null,null];lama='';tulis('draf',simpan?'':null);go(0)}}},'Mulai draf baru'))];
@@ -423,7 +440,7 @@ function awal(){
   const dl=h('button',{className:'link',hidden:!S.draf.trim(),onclick:()=>unduh('draf-metaguard.txt',S.draf)},'Unduh draf (.txt)');
   const t=h('textarea',{rows:10,id:'draf',value:S.draf,placeholder:'Tempel 1 sampai 3 paragraf tugasmu di sini (minimal 30 kata).','aria-label':'Draf tugas',
     oninput:e=>{S.draf=e.target.value;n.textContent=kata(S.draf)+' kata';b.disabled=kata(S.draf)<30;dl.hidden=!S.draf.trim();simpanDraf();menu()}});
-  return [h('div',{className:'head'},ikon('draf'),h('div',null,h('h2',{tabIndex:-1},'Drafmu'),h('p',{className:'mute'},'Kamu yang memeriksa, MetaGuard yang menuntun.'))),
+  return [h('div',{className:'head'},h('div',{className:'teksKepala'},h('h2',{tabIndex:-1},'Drafmu'),h('p',{className:'mute'},'Kamu yang memeriksa, MetaGuard yang menuntun.')),ilus('draf')),
     t,h('div',{className:'row',style:'justify-content:space-between;margin:10px 0 6px'},h('div',{className:'row'},n,h('button',{className:'link',onclick:()=>{S.draf=CONTOH;simpanDraf();render()}},'Pakai contoh'),dl),b),
     centang(simpan,'Simpan draf di browser ini (jangan dicentang di komputer bersama)',v=>{simpan=v;if(!(tulis('draf',v?S.draf:null)))simpan=false;render()},'simpan'),
     h('div',{style:'height:16px'}),wajah(0,'Seberapa yakin kamu dengan drafmu?')];

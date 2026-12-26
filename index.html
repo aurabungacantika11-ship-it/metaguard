@@ -178,7 +178,8 @@ dialog::backdrop{background:rgba(36,48,58,.45)}
 .d0{--c:#4f46e5;--bg:#eef0fe;--fg:#312e81}.d1{--c:#0f766e;--bg:#e6f7f3;--fg:#134e4a}.d2{--c:#b45309;--bg:#fdf3e0;--fg:#713f12}.d3{--c:#be123c;--bg:#fdecef;--fg:#881337}
 html{background:#fbfaf6}
 body{background:linear-gradient(90deg,#eef6f2 0%,#fbfaf6 28%,#fbfaf6 72%,#fdf3e8 100%)}
-.wrap{max-width:780px}.wrap.lebar{max-width:1140px}
+.wrap{max-width:1140px}
+.wrap.sempit>:not(header){max-width:744px;margin-left:auto;margin-right:auto}
 header{border-bottom:1px solid var(--line);margin-bottom:14px}
 .logo{background:linear-gradient(140deg,#134e4a,#14b8a6);box-shadow:0 8px 18px -8px rgba(15,118,110,.6)}
 .logo svg{width:30px;height:30px}
@@ -250,7 +251,7 @@ table.matriks blockquote{margin:0;font-style:italic;background:var(--bg);color:v
  table.matriks td,table.matriks td:first-child{border-radius:0;border-bottom:1px solid var(--line)}}
 @media(max-width:719px){table.matriks td:first-child{background:#f7f8f6}}
 /* layar lebar: menu pindah ke header */
-@media(min-width:1100px){#tabbar{position:fixed;top:20px;left:50%;transform:translateX(-50%);width:520px;margin:0;box-shadow:none;border:1px solid var(--line);padding:4px;border-radius:16px}
+@media(min-width:1200px){#tabbar{position:fixed;top:21px;left:50%;transform:translateX(-50%);width:420px;margin:0;box-shadow:none;border:1px solid var(--line);padding:4px;border-radius:16px}
  #tabbar button{flex-direction:row;justify-content:center;gap:7px;border-radius:12px;padding:8px 0;font-size:12.5px}#tabbar svg{width:17px;height:17px}
  header{min-height:82px}}
 /* ---- tenang dan datar: tanpa gradien, tanpa kaca, bayangan hanya pada kertas ---- */
@@ -723,7 +724,7 @@ function render(){
   const isi=hal==='cek'?[awal,m1,m2,m3,m4,hasil][S.step]:{beranda,uji,riwayat,profil,matriks,panduan}[hal];
   const bagian=isi().flat().filter(Boolean),samping=hal==='cek'&&S.step>=1&&S.step<=4;
   $('main').replaceChildren(...(samping?[h('div',{className:'dua kerja'},naskahSamping(),h('div',null,bagian))]:bagian));
-  document.querySelector('.wrap').classList.toggle('lebar',samping||hal==='beranda'||hal==='matriks'||(hal==='cek'&&S.step===0));
+  document.querySelector('.wrap').classList.toggle('sempit',!(samping||hal==='beranda'||hal==='matriks'||(hal==='cek'&&S.step===0)));
   baruRefleksi=null;S.cit.forEach(c=>c.baru=false);
   const kini=hal+(hal==='cek'?S.step:hal==='uji'?U.id+String(U.kirim):0),m=$('main');
   m.classList.remove('masuk');

@@ -6,7 +6,7 @@ const redisUrl = () => process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST
 const redisToken = () => process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 // Di proyek ini kunci tersimpan dengan nama MetaGuard; GEMINI_API_KEY juga dikenali.
 const kunciGemini = () => process.env.GEMINI_API_KEY || process.env.MetaGuard;
-const siap = () => Boolean(kunciGemini() && redisUrl() && redisToken());
+const siap = () => Boolean(kunciGemini() && (process.env.REDIS_URL || redisUrl() && redisToken()));
 
 // Hanya origin GitHub Pages, atau situs ini sendiri bila halaman dibuka dari vercel.app.
 function cors(req, res) {
@@ -27,7 +27,22 @@ function cors(req, res) {
   return boleh;
 }
 
+// Dua cara sambung: REDIS_URL (integrasi "Redis") atau REST (integrasi Upstash).
+let klien;
+async function sambungan() {
+  if (!klien) {
+    const { createClient } = require('redis');
+    const c = createClient({ url: process.env.REDIS_URL, socket: { connectTimeout: 3000, reconnectStrategy: false } });
+    c.on('error', () => {});
+    klien = c.connect().then(() => c);
+    c.on('end', () => { klien = null; });
+    klien.catch(() => { klien = null; });
+  }
+  return klien;
+}
+
 async function redis(...perintah) {
+  if (process.env.REDIS_URL) return (await sambungan()).sendCommand(perintah.map(String));
   const r = await fetch(redisUrl(), {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + redisToken(), 'Content-Type': 'application/json' },
@@ -41,7 +56,7 @@ async function redis(...perintah) {
 // Pembatasan laju. Alamat IP disimpan dalam bentuk hash saja.
 async function lewatBatas(req, nama, maks, detik) {
   const ip = req.headers['x-real-ip'] || String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'tanpa-ip';
-  const sidik = crypto.createHash('sha256').update(ip + '|' + redisToken()).digest('hex').slice(0, 24);
+  const sidik = crypto.createHash('sha256').update(ip + '|' + (process.env.REDIS_URL || redisToken())).digest('hex').slice(0, 24);
   return hitung('laju:' + nama + ':' + sidik, maks, detik);
 }
 async function hitung(dasar, maks, detik) {

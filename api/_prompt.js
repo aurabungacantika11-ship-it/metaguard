@@ -9,6 +9,7 @@ Aturan sumber:
 - Setiap sumber berisi nama penulis, tahun, dan ringkasan temuan (metode singkat, jumlah peserta, angka, serta batas penelitiannya).
 
 Aturan kesalahan:
+- Tulis tepat "jumlahKalimat" kalimat. Ikuti "rencana" pada masukan dengan persis: kalimat ke-n (dihitung dari 1) yang disebut di rencana harus mengandung jenis kesalahan itu, dan SEMUA kalimat lain harus benar.
 - Sisipkan TEPAT 2 atau 3 kesalahan pada kalimat yang berbeda, satu kalimat hanya satu jenis kesalahan.
 - Kalimat yang ditandai "tidak" harus bisa dibuktikan kata demi kata dari sumber dan menyebut "Nama (tahun)", ATAU berupa kalimat pengantar/saran yang hati-hati (misalnya memakai "mungkin" atau "perlu dipertimbangkan"). Kalimat "tidak" DILARANG memakai "terbukti", "membuktikan", "menyebabkan", "penelitian menunjukkan", atau membuat klaim umum tanpa sumber.
 - Jangan selalu menaruh kalimat pengantar di awal dengan klaim tegas.

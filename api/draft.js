@@ -21,7 +21,14 @@ const teksAman = (t, maks) => typeof t === 'string' && t.trim().length > 0 && t.
   !/https?:|www\.|\bdoi\b|10\.\d{4,9}\/|\bjournal\b|\bJurnal\s+[A-Z]|salah di sini/i.test(t);
 
 // Mengembalikan data bersih, atau null bila keluaran model tidak memenuhi aturan.
-function periksa(d, nama) {
+// Letak dan jenis kesalahan diundi server supaya tidak berpola.
+function acak(a) { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function rencanakan() {
+  const jumlah = 2 + crypto.randomInt(2), letak = acak([0, 1, 2, 3, 4]), jenis = acak(JENIS);
+  return letak.slice(0, jumlah).map((kalimat, i) => ({ kalimat: kalimat + 1, salah: jenis[i] })).sort((a, b) => a.kalimat - b.kalimat);
+}
+
+function periksa(d, nama, rencana) {
   if (!d || !Array.isArray(d.kalimat) || !Array.isArray(d.sumber)) return null;
   const { kalimat: k, sumber: s } = d;
   if (k.length < 4 || k.length > 6 || s.length < 2 || s.length > 3) return null;
@@ -30,6 +37,7 @@ function periksa(d, nama) {
   if (!k.every(x => x && teksAman(x.teks, 320) && ['tidak', ...JENIS].includes(x.salah))) return null;
   const salah = k.filter(x => x.salah !== 'tidak');
   if (salah.length < 2 || salah.length > 3 || !salah.every(x => teksAman(x.penjelasan, 400))) return null;
+  if (rencana && (k.length !== 5 || salah.length !== rencana.length || !rencana.every(r => k[r.kalimat - 1].salah === r.salah))) return null;
   // Kalimat yang dianggap benar tidak boleh berisi klaim tegas tanpa sumber.
   if (k.some(x => x.salah === 'tidak' && /terbukti|membuktikan|menyebabkan|penelitian menunjukkan/i.test(x.teks) && !nama.some(n => x.teks.includes(n)) && !/\b(tidak|belum|bukan)\b/i.test(x.teks))) return null;
   // Setiap "Nama (tahun)" di draf harus memakai nama rekaan dari daftar.
@@ -42,14 +50,14 @@ function periksa(d, nama) {
   };
 }
 
-async function panggil(topik, nama) {
+async function panggil(topik, nama, rencana) {
   const model = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
   const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
     method: 'POST',
     headers: { 'x-goog-api-key': kunciGemini(), 'Content-Type': 'application/json' },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: PROMPT }] },
-      contents: [{ role: 'user', parts: [{ text: JSON.stringify({ topik, nama, variasi: crypto.randomInt(1e6) }) }] }],
+      contents: [{ role: 'user', parts: [{ text: JSON.stringify({ topik, nama, jumlahKalimat: 5, rencana, variasi: crypto.randomInt(1e6) }) }] }],
       generationConfig: { temperature: 0.3, responseMimeType: 'application/json', responseJsonSchema: SKEMA },
     }),
     signal: AbortSignal.timeout(6500),
@@ -82,7 +90,7 @@ module.exports = async function draft(req, res) {
     const nama = [...NAMA].sort(() => crypto.randomInt(3) - 1).slice(0, 3);
     let hasil = null;
     for (let coba = 0; coba < 2 && !hasil; coba++) {
-      try { const p = await panggil(b.topic, nama); token += p.token; hasil = periksa(p.data, nama); if (!hasil) sebab.push(p.data ? 'ditolak' : 'bukan-json'); }
+      try { const rencana = rencanakan(), p = await panggil(b.topic, nama, rencana); token += p.token; hasil = periksa(p.data, nama, rencana); if (!hasil) sebab.push(p.data ? 'ditolak' : 'bukan-json'); }
       catch (e) { hasil = null; sebab.push(/^gemini \d+$/.test(e.message) ? e.message : e.name); }
     }
     if (!hasil) return jawab(502, { galat: 'Draf gagal dibuat. Coba lagi.' });

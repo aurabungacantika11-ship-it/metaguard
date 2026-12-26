@@ -131,10 +131,25 @@ footer{margin-top:40px;font-size:12.5px;color:var(--mute)}
 .chip[aria-pressed=true]{background:var(--teal);color:#fff}
 @media(max-width:420px){.wrap{padding-left:12px;padding-right:12px}td{padding:10px}td:first-child{width:42%}}
 @media print{#nav,#tabbar,.noprint,.aksi,.blob,footer{display:none}body{background:#fff}.item,.panel,td{box-shadow:none;border:1px solid #ccc}}
+/* tab bawah berada di luar area gulir sehingga tidak pernah menimpa isi */
+body{height:100vh;height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+#gulir{flex:1;min-height:0;overflow-y:auto;position:relative;z-index:1;scroll-padding:16px}
+.wrap{padding-bottom:28px}
+#tabbar{position:relative;left:auto;bottom:auto;transform:none;flex:none;margin:4px auto 8px}
+.panel.sumber{border-left:6px solid #7a5cc7;background:#f6f2ff}
+.sumber h3{font-size:16px;color:#3d2a86}
+.cap{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;background:#3d2a86;color:#fff;border-radius:99px;padding:3px 12px;margin-bottom:8px}
+.kal{border-radius:16px;box-shadow:none;background:rgba(255,255,255,.7);border-color:var(--line)}
+.kal.ditandai{border-color:var(--bad);background:#fff}
+.kal .teks{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.kal .teks::after{content:'›';flex:none;font-size:22px;line-height:1.1;color:var(--teal);font-weight:700}
+.kal .teks[aria-expanded=true]::after{transform:rotate(90deg)}
+@media print{body{display:block;height:auto;overflow:visible}#gulir{overflow:visible}}
 </style>
 </head>
 <body>
 <div class="blob a" aria-hidden="true"></div><div class="blob b" aria-hidden="true"></div><div class="blob c" aria-hidden="true"></div>
+<div id="gulir">
 <div class="wrap">
 <header><div class="brand"><span class="logo"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><div class="nama">MetaGuard<span class="badge">M1–M4</span></div><div class="sub">Cek Dulu, Baru Kumpul • Intervensi Metakognitif</div></div></div><div class="aksi"><button type="button" class="btn alt kecil" id="bMatriks">Tabel Matriks</button></div></header>
 <nav id="nav" aria-label="Langkah pemeriksaan"></nav>
@@ -142,6 +157,7 @@ footer{margin-top:40px;font-size:12.5px;color:var(--mute)}
 <div id="umum" class="sr" aria-live="polite"></div>
 <main id="main"></main>
 <footer>Prototipe rancangan awal, belum diuji pada pengguna. MetaGuard tidak mendeteksi tulisan buatan AI dan tidak menilai pelanggaran. Skor diberikan oleh kamu sendiri.<br>Drafmu tetap di browser ini. DOI dikirim ke Crossref hanya saat kamu mengeklik tombol cek DOI. Judul yang kamu ketik dikirim ke Crossref hanya saat kamu mengeklik “Cek judul di Crossref”. Teks sitasi dikirim ke Google Scholar hanya saat kamu mengeklik tautannya. Tautan sumber membuka doi.org hanya saat kamu mengekliknya.</footer>
+</div>
 </div>
 <nav id="tabbar" aria-label="Menu utama"></nav>
 <script src="uji-draf.js"></script>
@@ -237,7 +253,7 @@ let simpan=baca('draf')!==null;
 const daftarRiwayat=()=>{try{const r=JSON.parse(baca('riwayat')||'[]');return Array.isArray(r)?r:[]}catch(e){return []}};
 const simpanDraf=()=>{if(simpan&&!tulis('draf',S.draf))simpan=false};
 function unduh(nama,isi){const u=URL.createObjectURL(new Blob([isi],{type:'text/plain;charset=utf-8'}));const a=h('a',{href:u,download:nama});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-const go=n=>{hal='cek';S.step=n;render();scrollTo(0,0)};
+const go=n=>{hal='cek';S.step=n;render();$('gulir').scrollTo(0,0)};
 const kata=s=>s.trim()?s.trim().split(/\s+/).length:0;
 const selesai=i=>S.skor[i]!==null||S.na[i]===true;
 
@@ -435,7 +451,7 @@ function profil(){
 let lama='',hal='beranda',terakhir='beranda0';
 const JENIS={sitasi:'Sitasi rekaan',angka:'Angka tidak sesuai',klaim:'Klaim tanpa dukungan'};
 const U={id:null,tanda:{},pilih:null,kirim:false};
-const bukaUji=id=>{U.id=id;U.tanda={};U.pilih=null;U.kirim=false;render();scrollTo(0,0)};
+const bukaUji=id=>{U.id=id;U.tanda={};U.pilih=null;U.kirim=false;render();$('gulir').scrollTo(0,0)};
 function nilaiUji(d,tanda){
   const r={ditemukan:[],terlewat:[],alarm:[]};
   d.kalimat.forEach((k,i)=>{if(k.salah)(tanda[i]?r.ditemukan:r.terlewat).push(i);else if(tanda[i])r.alarm.push(i)});
@@ -445,9 +461,9 @@ function uji(){
   const semua=window.UJI_DRAF;
   if(!Array.isArray(semua))return [h('h2',{tabIndex:-1},'Uji Draf'),h('div',{className:'panel'},'File uji-draf.js tidak termuat. Pastikan ia berada di folder yang sama.')];
   const d=semua.find(x=>x.id===U.id);
-  if(!d)return [h('h2',{tabIndex:-1},'Uji Draf'),h('p',null,'Latihan menemukan kesalahan yang sengaja ditanam. Semua studi, penulis, dan angka di sini rekaan.'),
+  if(!d)return [h('h2',{tabIndex:-1},'Uji Draf'),h('span',{className:'cap'},'SEMUA SUMBER REKAAN'),h('p',null,'Latihan menemukan kesalahan yang sengaja ditanam. Semua studi, penulis, dan angka di sini rekaan.'),
     semua.map(x=>h('div',{className:'item'},h('h3',null,x.judul),h('button',{type:'button',className:'btn alt kecil','aria-label':'Mulai draf '+x.judul,onclick:()=>bukaUji(x.id)},'Mulai')))];
-  const sumber=h('div',{className:'panel'},h('h3',null,'Sumber yang tersedia (rekaan)'),h('ul',null,d.sumber.map(x=>h('li',null,x))));
+  const sumber=h('div',{className:'panel sumber'},h('span',{className:'cap'},'REKAAN'),h('h3',null,'Sumber yang tersedia (rekaan)'),h('ul',null,d.sumber.map(x=>h('li',null,x))));
   const kembali=h('button',{type:'button',className:'btn alt',onclick:()=>bukaUji(null)},'Daftar draf');
   if(!U.kirim){
     const n=Object.keys(U.tanda).length;
@@ -457,7 +473,7 @@ function uji(){
         U.tanda[i]?h('span',{className:'tag bad'},JENIS[U.tanda[i]]):null,
         U.pilih===i?h('div',{className:'row',style:'margin-top:10px'},Object.keys(JENIS).map(j=>h('button',{type:'button',className:'chip','data-f':'j'+i+j,'aria-pressed':String(U.tanda[i]===j),onclick:()=>{U.tanda[i]=j;U.pilih=null;render();const e=document.querySelector('[data-f="kal'+i+'"]');e&&e.focus()}},JENIS[j])),
           U.tanda[i]?h('button',{type:'button',className:'link',onclick:()=>{delete U.tanda[i];U.pilih=null;render()}},'Hapus tanda'):null):null)),
-      h('div',{className:'row end'},kembali,h('button',{type:'button',className:'btn',onclick:()=>{U.kirim=true;render();scrollTo(0,0)}},'Kirim jawaban ('+n+' ditandai)'))];
+      h('div',{className:'row end'},kembali,h('button',{type:'button',className:'btn',onclick:()=>{U.kirim=true;render();$('gulir').scrollTo(0,0)}},'Kirim jawaban ('+n+' ditandai)'))];
   }
   const r=nilaiUji(d,U.tanda);
   const blok=(judul,idx,isi)=>[h('h3',{style:'margin-top:18px'},judul+': '+idx.length),...idx.map(i=>h('div',{className:'item'},h('div',{className:'ctx'},d.kalimat[i].t),h('p',{className:'mute',style:'margin:8px 0 0'},isi(i))))];
@@ -471,7 +487,7 @@ function mulai(){
   if(lama!==S.draf){const d=S.draf;reset();S.draf=d;yakin[1]=null;S.cit=cariSitasi(d);S.num=cariAngka(d);lama=d}
   go(1);
 }
-const keHal=k=>{hal=k;render();scrollTo(0,0)};
+const keHal=k=>{hal=k;render();$('gulir').scrollTo(0,0)};
 function menu(){
   const nav=$('nav');
   nav.replaceChildren(...(hal!=='cek'?[]:['Draf','M1','M2','M3','M4','Hasil'].map((l,i)=>{

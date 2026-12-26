@@ -4,7 +4,9 @@ const crypto = require('crypto');
 const ASAL = () => (process.env.ALLOWED_ORIGIN || 'https://aurabungacantika11-ship-it.github.io').replace(/\/$/, '');
 const redisUrl = () => process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
 const redisToken = () => process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
-const siap = () => Boolean(process.env.GEMINI_API_KEY && redisUrl() && redisToken());
+// Di proyek ini kunci tersimpan dengan nama MetaGuard; GEMINI_API_KEY juga dikenali.
+const kunciGemini = () => process.env.GEMINI_API_KEY || process.env.MetaGuard;
+const siap = () => Boolean(kunciGemini() && redisUrl() && redisToken());
 
 // Hanya origin GitHub Pages, atau situs ini sendiri bila halaman dibuka dari vercel.app.
 function cors(req, res) {
@@ -58,4 +60,4 @@ function badan(req) {
   catch (e) { return null; }
 }
 
-module.exports = { ASAL, siap, cors, redis, lewatBatas, hitung, catat, badan };
+module.exports = { ASAL, kunciGemini, siap, cors, redis, lewatBatas, hitung, catat, badan };

@@ -1,6 +1,6 @@
 const crypto = require('crypto');
 const PROMPT = require('./_prompt');
-const { siap, cors, redis, lewatBatas, hitung, catat, badan } = require('./_lib');
+const { kunciGemini, siap, cors, redis, lewatBatas, hitung, catat, badan } = require('./_lib');
 
 const TOPIK = ['Tidur pada pekan ujian', 'Membaca di kertas dan di layar', 'Belajar kelompok'];
 // Nama rekaan yang jelas dibuat-buat; model tidak boleh memakai nama lain.
@@ -44,7 +44,7 @@ async function panggil(topik, nama) {
   const model = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
   const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
     method: 'POST',
-    headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'Content-Type': 'application/json' },
+    headers: { 'x-goog-api-key': kunciGemini(), 'Content-Type': 'application/json' },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: PROMPT }] },
       contents: [{ role: 'user', parts: [{ text: JSON.stringify({ topik, nama, variasi: crypto.randomInt(1e6) }) }] }],

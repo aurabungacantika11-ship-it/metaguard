@@ -145,6 +145,20 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;display:flex;flex-d
 .kal .teks::after{content:'›';flex:none;font-size:22px;line-height:1.1;color:var(--teal);font-weight:700}
 .kal .teks[aria-expanded=true]::after{transform:rotate(90deg)}
 @media print{body{display:block;height:auto;overflow:visible}#gulir{overflow:visible}}
+#maju{margin:0 0 14px}
+#maju[hidden]{display:none}
+.jalur{height:8px;border-radius:99px;background:#e8e2f3;overflow:hidden;margin-bottom:5px}
+.jalur .isi{height:100%;width:0;border-radius:99px;background:var(--teal);transition:width .4s ease}
+.masuk{animation:masuk .25s ease both}
+.masuk .quick>*{animation:naik .3s ease both}
+.masuk .quick>:nth-child(2){animation-delay:.06s}.masuk .quick>:nth-child(3){animation-delay:.12s}.masuk .quick>:nth-child(4){animation-delay:.18s}
+.meluncur{animation:turun .3s ease both}
+.centang.muncul{display:inline-block;animation:pop .35s ease both}
+@keyframes masuk{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes naik{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes turun{from{opacity:0;transform:translateY(-10px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes pop{from{transform:scale(0)}70%{transform:scale(1.4)}to{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -152,6 +166,7 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;display:flex;flex-d
 <div id="gulir">
 <div class="wrap">
 <header><div class="brand"><span class="logo"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><div class="nama">MetaGuard<span class="badge">M1–M4</span></div><div class="sub">Cek Dulu, Baru Kumpul • Intervensi Metakognitif</div></div></div><div class="aksi"><button type="button" class="btn alt kecil" id="bMatriks">Tabel Matriks</button></div></header>
+<div id="maju" hidden><div class="jalur" role="progressbar" aria-label="Kemajuan pemeriksaan" aria-valuemin="0" aria-valuemax="5"><div class="isi"></div></div><div class="mute" id="majuTeks"></div></div>
 <nav id="nav" aria-label="Langkah pemeriksaan"></nav>
 <div class="banner" role="note"><b>Yang dikirim keluar:</b> Drafmu tetap di browser ini. DOI dikirim ke Crossref hanya saat kamu mengeklik tombol cek DOI. Judul yang kamu ketik dikirim ke Crossref hanya saat kamu mengeklik “Cek judul di Crossref”. Teks sitasi dikirim ke Google Scholar hanya saat kamu mengeklik tautannya. Tautan sumber membuka doi.org hanya saat kamu mengekliknya.</div>
 <div id="umum" class="sr" aria-live="polite"></div>
@@ -259,13 +274,13 @@ const selesai=i=>S.skor[i]!==null||S.na[i]===true;
 
 function skorBox(i){
   const d=DIM[i],box=h('section',{className:'score'},h('span',{className:'pil'},'Skor 1 memicu refleksi wajib'),h('h3',null,'Skor '+d.c+' menurut kamu'));
-  d.r.forEach((r,j)=>box.append(h('button',{type:'button','data-f':'skor'+i+j,'aria-pressed':String(S.skor[i]===j+1),onclick:()=>{S.skor[i]=j+1;if(i<2)S.na[i]=false;render()}},h('b',null,String(j+1)),h('span',null,r))));
-  if(S.skor[i]===1)box.append(h('div',{className:'follow d'+i},h('blockquote',null,d.q),h('h3',null,'Berhenti sebentar sebelum lanjut'),h('p',null,'Apa satu hal yang akan kamu lakukan sekarang untuk memperbaikinya?'),
+  d.r.forEach((r,j)=>box.append(h('button',{type:'button','data-f':'skor'+i+j,'aria-pressed':String(S.skor[i]===j+1),onclick:()=>{if(j===0&&S.skor[i]!==1)baruRefleksi=i;S.skor[i]=j+1;if(i<2)S.na[i]=false;render()}},h('b',null,String(j+1)),h('span',null,r))));
+  if(S.skor[i]===1)box.append(h('div',{className:'follow d'+i+(baruRefleksi===i?' meluncur':'')},h('blockquote',null,d.q),h('h3',null,'Berhenti sebentar sebelum lanjut'),h('p',null,'Apa satu hal yang akan kamu lakukan sekarang untuk memperbaikinya?'),
     h('textarea',{rows:2,id:'tindak',value:S.tindak[i],oninput:e=>{S.tindak[i]=e.target.value;tombol()}})));
   return box;
 }
 const siap=i=>selesai(i)&&!(S.skor[i]===1&&kata(S.tindak[i])<3);
-function tombol(){const b=$('lanjut');if(b)b.disabled=!siap(S.step-1)}
+function tombol(){const b=$('lanjut');if(b)b.disabled=!siap(S.step-1);maju()}
 function kaki(i){
   return h('div',{className:'row end'},h('button',{className:'btn alt',onclick:()=>go(S.step-1)},'Kembali'),
     h('button',{className:'btn',id:'lanjut',disabled:!siap(i),onclick:()=>go(S.step+1)},i===3?'Lihat lembar hasil':'Lanjut'));
@@ -307,7 +322,7 @@ function cekJudulBox(c,i){
 async function cekDoi(c){
   c.status='memeriksa';render();
   try{const r=await fetch('https://api.crossref.org/works/'+encodeURIComponent(c.doi));
-    if(r.ok){const m=(await r.json()).message;c.status='ada';c.judul=((m.title||[])[0]||'(tanpa judul)').replace(/<[^>]+>/g,'')}
+    if(r.ok){const m=(await r.json()).message;c.status='ada';c.baru=true;c.judul=((m.title||[])[0]||'(tanpa judul)').replace(/<[^>]+>/g,'')}
     else c.status=r.status===404?'tidak':'gagal';
   }catch(e){c.status='gagal'}
   render();
@@ -317,7 +332,7 @@ function m1(){
     c.doi&&h('div',{className:'row'},h('a',{href:'https://doi.org/'+c.doi,target:'_blank',rel:'noopener noreferrer'},'Buka sumber'),
       (!c.status||c.status==='gagal')&&h('button',{className:'link',onclick:()=>cekDoi(c)},'Cek apakah DOI terdaftar'),
       c.status==='memeriksa'&&h('span',{className:'tag'},'memeriksa…'),
-      c.status==='ada'&&h('span',{className:'tag ok'},'terdaftar di Crossref'),
+      c.status==='ada'&&h('span',{className:'tag ok'},h('span',{className:'centang'+(c.baru?' muncul':''),'aria-hidden':'true'},'✓'),'terdaftar di Crossref'),
       c.status==='tidak'&&h('span',{className:'tag bad'},'tidak ditemukan di Crossref'),
       c.status==='gagal'&&h('span',{className:'tag bad'},'tidak bisa dicek sekarang')),
     c.status==='ada'&&h('p',{className:'mute'},'Judul tercatat: '+c.judul+'. Cocokkan dengan yang kamu maksud.'),
@@ -448,7 +463,7 @@ function profil(){
       h('button',{className:'btn alt',onclick:()=>{if(confirm('Hapus draf tersimpan dan semua riwayat dari browser ini?')){tulis('draf',null);tulis('riwayat',null);simpan=false;render()}}},'Hapus data tersimpan')),
     h('div',{className:'panel'},h('h3',null,'Tentang'),'Prototipe rancangan awal Matriks MetaGuard (M1–M4) untuk penelitian. Belum diuji pada pengguna.')];
 }
-let lama='',hal='beranda',terakhir='beranda0';
+let lama='',hal='beranda',terakhir='beranda0',baruRefleksi=null;
 const JENIS={sitasi:'Sitasi rekaan',angka:'Angka tidak sesuai',klaim:'Klaim tanpa dukungan'};
 const U={id:null,tanda:{},pilih:null,kirim:false};
 const bukaUji=id=>{U.id=id;U.tanda={};U.pilih=null;U.kirim=false;render();$('gulir').scrollTo(0,0)};
@@ -488,7 +503,15 @@ function mulai(){
   go(1);
 }
 const keHal=k=>{hal=k;render();$('gulir').scrollTo(0,0)};
+const NAMA=['Draf','M1','M2','M3','M4','Hasil'];
+function maju(){
+  $('maju').hidden=hal!=='cek';
+  const mulaiSudah=!!lama&&lama===S.draf,n=mulaiSudah?1+[0,1,2,3].filter(siap).length:0,j=$('maju').firstElementChild;
+  j.setAttribute('aria-valuenow',n);j.setAttribute('aria-valuetext',n+' dari 5 langkah selesai');j.firstElementChild.style.width=(n*20)+'%';
+  $('majuTeks').textContent='Langkah '+(S.step+1)+' dari 6 · '+NAMA[S.step];
+}
 function menu(){
+  maju();
   const nav=$('nav');
   nav.replaceChildren(...(hal!=='cek'?[]:['Draf','M1','M2','M3','M4','Hasil'].map((l,i)=>{
     const boleh=i===0||(lama&&lama===S.draf&&[0,1,2,3].slice(0,i-1).every(siap));
@@ -501,7 +524,10 @@ function render(){
   menu();
   const isi=hal==='cek'?[awal,m1,m2,m3,m4,hasil][S.step]:{beranda,uji,riwayat,profil,matriks}[hal];
   $('main').replaceChildren(...isi().flat().filter(Boolean));
-  const kini=hal+(hal==='cek'?S.step:hal==='uji'?U.id+String(U.kirim):0);
+  baruRefleksi=null;S.cit.forEach(c=>c.baru=false);
+  const kini=hal+(hal==='cek'?S.step:hal==='uji'?U.id+String(U.kirim):0),m=$('main');
+  m.classList.remove('masuk');
+  if(kini!==terakhir){void m.offsetWidth;m.classList.add('masuk')}
   if(kini!==terakhir){
     terakhir=kini;const j=$('main').querySelector('h2');
     if(j){j.focus({preventScroll:true});$('umum').textContent=(hal==='cek'?'Langkah '+(S.step+1)+' dari 6: ':'Halaman: ')+j.textContent}
@@ -510,6 +536,7 @@ function render(){
 addEventListener('beforeunload',e=>{if(S.draf.trim()&&!(simpan&&!lama)){e.preventDefault();e.returnValue=''}});
 $('bMatriks').addEventListener('click',()=>keHal('matriks'));
 if(simpan)S.draf=baca('draf')||'';
+$('main').classList.add('masuk');
 render();
 </script>
 </body>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; connect-src 'self' https://api.crossref.org; img-src data:; font-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self'; style-src 'unsafe-inline'; connect-src 'self' https://metaguard-livid.vercel.app https://api.crossref.org; img-src data:; font-src data:">
 <title>MetaGuard: Cek Dulu, Baru Kumpul</title>
 <meta name="description" content="Prototipe cek mandiri untuk mahasiswa yang memakai AI dalam penulisan akademik: sumber, angka, pemahaman argumen, dan bias AI.">
 <meta name="theme-color" content="#1F6F6B">
@@ -675,7 +675,7 @@ const JENIS={sitasi:'Sitasi rekaan',angka:'Angka tidak sesuai',klaim:'Klaim tanp
 const U={id:null,tanda:{},pilih:null,kirim:false};
 /* ---------- mode AI ---------- */
 // Isi dengan alamat proyek Vercel (contoh: 'https://nama-proyek.vercel.app') dan tambahkan juga ke connect-src.
-const API_VERCEL='';
+const API_VERCEL='https://metaguard-livid.vercel.app';
 const API=location.hostname.endsWith('.vercel.app')||window.UJI_API_SAMA?'':API_VERCEL;
 const ADA_API=Boolean(API)||location.hostname.endsWith('.vercel.app')||Boolean(window.UJI_API_SAMA);
 const TOPIK=['Tidur pada pekan ujian','Membaca di kertas dan di layar','Belajar kelompok'];

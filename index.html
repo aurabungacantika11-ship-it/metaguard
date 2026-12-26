@@ -165,6 +165,14 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;display:flex;flex-d
 @media(max-width:420px){.ilus{width:96px;height:96px}}
 @keyframes apung{50%{transform:translateY(-5px)}}
 @media (prefers-reduced-motion: reduce){.ilus{animation:none!important}}
+dialog{border:0;border-radius:24px;padding:22px;width:min(420px,calc(100% - 28px));max-height:calc(100dvh - 32px);color:var(--ink);background:var(--card);box-shadow:0 24px 60px -20px rgba(30,40,80,.5)}
+dialog::backdrop{background:rgba(36,48,58,.45)}
+#ketNav{margin:-10px 0 14px;text-align:right}
+.kanan{text-align:right;margin-top:8px}
+.quick>button{border:0;font:inherit;font-size:13px;line-height:1.5;text-align:left;cursor:pointer;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:flex-start}
+.quick>div{display:flex;flex-direction:column;align-items:flex-start;border:1.5px dashed rgba(82,96,106,.35)}
+.quick .status{margin-top:auto;padding-top:8px;font-weight:700;font-size:12px}
+@media(max-width:719px){#nav,#ketNav{display:none}}
 </style>
 </head>
 <body>
@@ -174,6 +182,7 @@ body{height:100vh;height:100dvh;min-height:0;overflow:hidden;display:flex;flex-d
 <header><div class="brand"><span class="logo"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><div class="nama">MetaGuard<span class="badge">M1–M4</span></div><div class="sub">Cek Dulu, Baru Kumpul • Intervensi Metakognitif</div></div></div><div class="aksi"><button type="button" class="btn alt kecil" id="bMatriks">Tabel Matriks</button></div></header>
 <div id="maju" hidden><div class="jalur" role="progressbar" aria-label="Kemajuan pemeriksaan" aria-valuemin="0" aria-valuemax="5"><div class="isi"></div></div><div class="mute" id="majuTeks"></div></div>
 <nav id="nav" aria-label="Langkah pemeriksaan"></nav>
+<p id="ketNav" class="mute" hidden>Hasil: terbuka setelah empat langkah selesai.</p>
 <div class="banner" role="note"><b>Yang dikirim keluar:</b> Drafmu tetap di browser ini. DOI dikirim ke Crossref hanya saat kamu mengeklik tombol cek DOI. Judul yang kamu ketik dikirim ke Crossref hanya saat kamu mengeklik “Cek judul di Crossref”. Teks sitasi dikirim ke Google Scholar hanya saat kamu mengeklik tautannya. Tautan sumber membuka doi.org hanya saat kamu mengekliknya.</div>
 <div id="umum" class="sr" aria-live="polite"></div>
 <main id="main"></main>
@@ -298,10 +307,11 @@ function skorBox(i){
   return box;
 }
 const siap=i=>selesai(i)&&!(S.skor[i]===1&&kata(S.tindak[i])<3);
-function tombol(){const b=$('lanjut');if(b)b.disabled=!siap(S.step-1);maju()}
+function tombol(){const b=$('lanjut');if(b)b.disabled=!siap(S.step-1);const k=$('ketHasil');if(k)k.hidden=[0,1,2,3].every(siap);menu()}
 function kaki(i){
-  return h('div',{className:'row end'},h('button',{className:'btn alt',onclick:()=>go(S.step-1)},'Kembali'),
-    h('button',{className:'btn',id:'lanjut',disabled:!siap(i),onclick:()=>go(S.step+1)},i===3?'Lihat lembar hasil':'Lanjut'));
+  const baris=h('div',{className:'row end'},h('button',{className:'btn alt',onclick:()=>go(S.step-1)},'Kembali'),
+    h('button',{className:'btn',id:'lanjut',disabled:!siap(i),'aria-describedby':i===3?'ketHasil':'',onclick:()=>go(S.step+1)},i===3?'Lihat lembar hasil':'Lanjut'));
+  return i===3?[baris,h('p',{className:'mute kanan',id:'ketHasil',hidden:[0,1,2,3].every(siap)},'Terbuka setelah empat langkah selesai.')]:baris;
 }
 const kepala=i=>[h('div',{className:'head d'+i},h('div',{className:'teksKepala'},h('span',{className:'kode'},DIM[i].c),h('h2',{tabIndex:-1},DIM[i].c+'. '+DIM[i].t),h('p',{className:'mute'},DIM[i].f)),ilus('m'+(i+1)))];
 const centang=(v,label,fn,kunci)=>h('label',{className:'check'},h('input',{type:'checkbox',checked:v,'data-f':kunci||label,onchange:e=>fn(e.target.checked)}),h('span',null,label));
@@ -434,6 +444,14 @@ function hasil(){
     h('div',{className:'row end noprint'},h('button',{className:'btn alt',onclick:()=>go(4)},'Kembali'),salin,arsip,h('button',{className:'btn alt',onclick:()=>print()},'Cetak / PDF'),
       h('button',{className:'link',onclick:()=>{if(confirm('Hapus semua isian dan mulai draf baru?')){reset();yakin=[null,null];lama='';tulis('draf',simpan?'':null);go(0)}}},'Mulai draf baru'))];
 }
+function pakaiContoh(){S.draf=CONTOH;simpanDraf();render();$('draf').focus()}
+function tanya(judul,isi,ya,lanjut,sesudah){
+  let pilih=false;
+  const d=h('dialog',{'aria-labelledby':'tanyaJudul'},h('h3',{id:'tanyaJudul'},judul),h('p',null,isi),
+    h('div',{className:'row end'},h('button',{type:'button',className:'btn alt',autofocus:true,onclick:()=>d.close()},'Batal'),h('button',{type:'button',className:'btn',onclick:()=>{pilih=true;d.close()}},ya)));
+  d.addEventListener('close',()=>{d.remove();if(pilih)lanjut();sesudah()});
+  document.body.append(d);d.showModal();
+}
 function awal(){
   const n=h('span',{className:'mute'},kata(S.draf)+' kata');
   const b=h('button',{className:'btn',disabled:kata(S.draf)<30,onclick:mulai},'Mulai periksa');
@@ -441,7 +459,7 @@ function awal(){
   const t=h('textarea',{rows:10,id:'draf',value:S.draf,placeholder:'Tempel 1 sampai 3 paragraf tugasmu di sini (minimal 30 kata).','aria-label':'Draf tugas',
     oninput:e=>{S.draf=e.target.value;n.textContent=kata(S.draf)+' kata';b.disabled=kata(S.draf)<30;dl.hidden=!S.draf.trim();simpanDraf();menu()}});
   return [h('div',{className:'head'},h('div',{className:'teksKepala'},h('h2',{tabIndex:-1},'Drafmu'),h('p',{className:'mute'},'Kamu yang memeriksa, MetaGuard yang menuntun.')),ilus('draf')),
-    t,h('div',{className:'row',style:'justify-content:space-between;margin:10px 0 6px'},h('div',{className:'row'},n,h('button',{className:'link',onclick:()=>{S.draf=CONTOH;simpanDraf();render()}},'Pakai contoh'),dl),b),
+    t,h('div',{className:'row',style:'justify-content:space-between;margin:10px 0 6px'},h('div',{className:'row'},n,h('button',{className:'link',onclick:()=>{if(!S.draf.trim()){pakaiContoh();return}tanya('Ganti draf dengan contoh?','Teks yang ada di kotak draf akan hilang.','Ganti dengan contoh',pakaiContoh,()=>$('draf').focus())}},'Pakai contoh'),dl),b),
     centang(simpan,'Simpan draf di browser ini (jangan dicentang di komputer bersama)',v=>{simpan=v;if(!(tulis('draf',v?S.draf:null)))simpan=false;render()},'simpan'),
     h('div',{style:'height:16px'}),wajah(0,'Seberapa yakin kamu dengan drafmu?')];
 }
@@ -455,7 +473,8 @@ function beranda(){
   const isi=['Apakah sumbernya ada dan mendukung klaimmu?','Dari mana angkanya, dan apakah konteksnya sama?','Bisakah kamu menjelaskannya tanpa membaca ulang?','Bagian mana yang kamu percaya tanpa memeriksa?'];
   return [h('div',{className:'hero'},p,h('div',{className:'body'},h('h1',null,'Halo! Tulisanmu sudah kamu periksa?'),h('p',null,'Empat pemeriksaan singkat sebelum tugas dikumpulkan.'),
       h('button',{className:'btn',onclick:()=>keHal('cek')},lama||S.draf?'Lanjutkan pemeriksaan':'Mulai cek'))),
-    h('h2',{tabIndex:-1,className:'sedang'},'Empat pemeriksaan'),h('div',{className:'quick'},DIM.map((d,i)=>h('div',{className:'d'+i},svg(IKON['m'+(i+1)]),h('h3',null,d.c+' · '+d.t),isi[i]))),
+    h('h2',{tabIndex:-1,className:'sedang'},'Empat pemeriksaan'),h('div',{className:'quick'},DIM.map((d,i)=>{const b=boleh(i+1),anak=[svg(IKON['m'+(i+1)]),h('h3',null,d.c+' · '+d.t),h('span',{className:'isiKartu'},isi[i]),h('span',{className:'status'},b?'Buka '+d.c+' →':'Terbuka berurutan dari Draf')];
+      return b?h('button',{type:'button',className:'d'+i+' buka',onclick:()=>go(i+1)},anak):h('div',{className:'d'+i+' kunci'},anak)})),
     h('div',{className:'panel'},h('h3',null,'Latih ketelitianmu'),h('p',null,'Cari kesalahan yang sengaja ditanam di draf latihan.'),h('button',{type:'button',className:'btn alt',onclick:()=>keHal('uji')},'Buka Uji Draf'))];
 }
 function matriks(){
@@ -493,7 +512,7 @@ function uji(){
   const semua=window.UJI_DRAF;
   if(!Array.isArray(semua))return [h('h2',{tabIndex:-1},'Uji Draf'),h('div',{className:'panel'},'File uji-draf.js tidak termuat. Pastikan ia berada di folder yang sama.')];
   const d=semua.find(x=>x.id===U.id);
-  if(!d)return [h('h2',{tabIndex:-1},'Uji Draf'),h('span',{className:'cap'},'SEMUA SUMBER REKAAN'),h('p',null,'Latihan menemukan kesalahan yang sengaja ditanam. Semua studi, penulis, dan angka di sini rekaan.'),
+  if(!d)return [h('h2',{tabIndex:-1},'Uji Draf'),h('span',{className:'cap'},'SEMUA SUMBER REKAAN'),h('p',null,'Latihan menemukan kesalahan yang sengaja ditanam. Semua studi, penulis, dan angka di sini rekaan.'),h('div',{className:'panel'},'Hasil Uji Draf tidak disimpan. Penyimpanan akan ada di Fase 2.'),
     semua.map(x=>h('div',{className:'item'},h('h3',null,x.judul),h('button',{type:'button',className:'btn alt kecil','aria-label':'Mulai draf '+x.judul,onclick:()=>bukaUji(x.id)},'Mulai')))];
   const sumber=h('div',{className:'panel sumber'},h('span',{className:'cap'},'REKAAN'),h('h3',null,'Sumber yang tersedia (rekaan)'),h('ul',null,d.sumber.map(x=>h('li',null,x))));
   const kembali=h('button',{type:'button',className:'btn alt',onclick:()=>bukaUji(null)},'Daftar draf');
@@ -527,12 +546,13 @@ function maju(){
   j.setAttribute('aria-valuenow',n);j.setAttribute('aria-valuetext',n+' dari 5 langkah selesai');j.firstElementChild.style.width=(n*20)+'%';
   $('majuTeks').textContent='Langkah '+(S.step+1)+' dari 6 · '+NAMA[S.step];
 }
+const boleh=i=>i===0||(!!lama&&lama===S.draf&&[0,1,2,3].slice(0,i-1).every(siap));
 function menu(){
   maju();
   const nav=$('nav');
   nav.replaceChildren(...(hal!=='cek'?[]:['Draf','M1','M2','M3','M4','Hasil'].map((l,i)=>{
-    const boleh=i===0||(lama&&lama===S.draf&&[0,1,2,3].slice(0,i-1).every(siap));
-    return h('button',{type:'button',className:S.step===i?'on':'',disabled:!boleh,'data-f':'nav'+i,onclick:()=>go(i),'aria-current':S.step===i?'step':'false'},svg(IKON[['draf','m1','m2','m3','m4','hasil'][i]]),l)})));
+    return h('button',{type:'button',className:S.step===i?'on':'',disabled:!boleh(i),'data-f':'nav'+i,'aria-describedby':i===5&&!boleh(5)?'ketNav':'',onclick:()=>go(i),'aria-current':S.step===i?'step':'false'},svg(IKON[['draf','m1','m2','m3','m4','hasil'][i]]),l)})));
+  $('ketNav').hidden=hal!=='cek'||boleh(5);
   $('tabbar').replaceChildren(...[['beranda','Beranda'],['cek','Cek'],['uji','Uji Draf'],['riwayat','Riwayat'],['profil','Profil']].map(([k,l])=>
     h('button',{type:'button',className:hal===k?'on':'','aria-current':hal===k?'page':'false',onclick:()=>keHal(k)},svg(IKON[k]),l)));
 }

@@ -179,7 +179,7 @@ dialog::backdrop{background:rgba(36,48,58,.45)}
 <div class="blob a" aria-hidden="true"></div><div class="blob b" aria-hidden="true"></div><div class="blob c" aria-hidden="true"></div>
 <div id="gulir">
 <div class="wrap">
-<header><div class="brand"><span class="logo"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><div class="nama">MetaGuard<span class="badge">M1–M4</span></div><div class="sub">Cek Dulu, Baru Kumpul • Intervensi Metakognitif</div></div></div><div class="aksi"><button type="button" class="btn alt kecil" id="bMatriks">Tabel Matriks</button></div></header>
+<header><div class="brand"><span class="logo"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><div class="nama">MetaGuard<span class="badge">M1–M4</span></div><div class="sub">Cek Dulu, Baru Kumpul • Intervensi Metakognitif</div></div></div><div class="aksi"><button type="button" class="btn alt kecil" id="bMatriks">Tabel Matriks</button><button type="button" class="btn alt kecil" id="bPanduan">Panduan</button></div></header>
 <div id="maju" hidden><div class="jalur" role="progressbar" aria-label="Kemajuan pemeriksaan" aria-valuemin="0" aria-valuemax="5"><div class="isi"></div></div><div class="mute" id="majuTeks"></div></div>
 <nav id="nav" aria-label="Langkah pemeriksaan"></nav>
 <p id="ketNav" class="mute" hidden>Hasil: terbuka setelah empat langkah selesai.</p>
@@ -483,6 +483,36 @@ function matriks(){
       h('tbody',null,DIM.map((d,i)=>h('tr',{className:'d'+i},h('td',null,h('b',null,d.c),' '+d.t),h('td',{'data-label':'Fokus pengecekan'},d.f),
         h('td',{'data-label':'Rubrik skor 1–3'},h('ol',null,d.r.map(r=>h('li',null,r)))),h('td',{'data-label':'Pertanyaan reflektif'},h('i',null,d.q))))))];
 }
+const TUR=[
+  ['Untuk apa MetaGuard?','MetaGuard menuntunmu memeriksa tulisan yang dibantu AI sebelum dikumpulkan. Kamu yang memeriksa dan memberi skor, aplikasi tidak menilai dan tidak mendeteksi tulisan buatan AI.'],
+  ['Mulai dari Draf','Tempel 1 sampai 3 paragraf, minimal 30 kata, lalu pilih “Mulai periksa”. Empat pemeriksaan M1 sampai M4 terbuka berurutan.'],
+  ['Cek sitasi dan angka','Di M1, buka sumbernya dan cek DOI atau judulnya. Di M2, tulis asal tiap angka lalu cocokkan. Angka yang bukan data bisa diabaikan.'],
+  ['Membaca Hasil','Hasil menampilkan skor tiap dimensi dan hal yang belum dicek. Ini catatan dirimu, bukan nilai benar atau salah, dan tidak ada skor total.']];
+function tur(){
+  if(document.querySelector('dialog'))return;
+  const asal=document.activeElement;let i=0;
+  const judul=h('h3',{id:'turJudul'}),isi=h('p'),ke=h('span',{className:'label','aria-live':'polite'});
+  const kembali=h('button',{type:'button',className:'btn alt kecil',onclick:()=>{i--;tampil()}},'Kembali');
+  const lanjut=h('button',{type:'button',className:'btn kecil',autofocus:true,onclick:()=>{if(i===TUR.length-1)d.close();else{i++;tampil()}}});
+  const d=h('dialog',{id:'tur','aria-labelledby':'turJudul'},ke,judul,isi,h('div',{className:'row end'},h('button',{type:'button',className:'link',onclick:()=>d.close()},'Lewati'),h('div',{className:'row'},kembali,lanjut)));
+  const tampil=()=>{judul.textContent=TUR[i][0];isi.textContent=TUR[i][1];ke.textContent=(i+1)+' dari '+TUR.length;kembali.hidden=i===0;lanjut.textContent=i===TUR.length-1?'Selesai':'Lanjut';if(kembali.hidden&&document.activeElement===kembali)lanjut.focus()};
+  d.addEventListener('close',()=>{d.remove();asal&&asal.isConnected&&asal!==document.body?asal.focus():$('bPanduan').focus()});
+  try{sessionStorage.setItem('metaguard:tur','1')}catch(e){}
+  tampil();document.body.append(d);d.showModal();
+}
+const PANDUAN=[
+  ['Draf','Tempel paragraf tugasmu.','Pemeriksaan berangkat dari tulisanmu sendiri.','Dua paragraf pendahuluan yang disusun dengan bantuan AI.'],
+  ['M1 Validasi sumber dan sitasi','Buka tiap sumber dan cocokkan dengan kalimatmu.','AI bisa menyebut sumber yang tidak ada atau tidak mendukung klaim.','Judul sumbernya ada, tetapi isinya membahas hal lain.'],
+  ['M2 Validasi data dan angka','Tulis asal tiap angka, lalu cocokkan satuan dan konteksnya.','Angka yang benar bisa menyesatkan jika konteksnya berubah.','Angka dari satu fakultas ditulis seolah berlaku se-Indonesia.'],
+  ['M3 Alur argumentasi dan pemahaman penulis','Sembunyikan paragraf, lalu jelaskan dengan kata-katamu sendiri.','Kalimat yang lancar belum tentu sudah kamu pahami.','Kamu bisa menyebut klaim utama, tetapi belum bisa menyebut alasannya.'],
+  ['M4 Kesadaran bias dan keterbatasan AI','Tandai kalimat yang dibantu AI dan tulis alasan memercayainya.','Jawaban AI bisa terdengar meyakinkan walaupun keliru.','“Saya percaya karena sudah saya cocokkan dengan buku kuliah.”'],
+  ['Hasil','Baca skor tiap dimensi dan daftar yang belum dicek.','Kamu tahu apa yang masih perlu dikerjakan sebelum mengumpulkan.','Satu sitasi belum dibuka, jadi buka dulu.']];
+function panduan(){
+  return [h('h2',{tabIndex:-1},'Panduan'),h('div',{className:'row',style:'margin-bottom:14px'},h('button',{type:'button',className:'btn alt',onclick:tur},'Ulangi tur')),
+    PANDUAN.map(p=>h('div',{className:'item'},h('h3',null,p[0]),h('p',null,h('b',null,'Yang dilakukan: '),p[1]),h('p',null,h('b',null,'Mengapa penting: '),p[2]),h('p',{className:'mute',style:'margin:0'},'Contoh (rekaan): '+p[3]))),
+    h('div',{className:'panel'},h('h3',null,'Cara membaca hasil'),h('p',{style:'margin:0'},'Hasil bukan nilai benar atau salah. Tidak ada skor total dan tidak ada cap lolos. Skor 1 berarti ada hal yang perlu kamu kerjakan dulu.')),
+    h('div',{className:'panel'},h('h3',null,'Data dan privasi'),h('p',{style:'margin:0'},KIRIM+' Draf dan riwayat disimpan di browser hanya jika kamu memilihnya.'))];
+}
 function riwayat(){
   const r=daftarRiwayat();
   return [h('h2',{tabIndex:-1},'Riwayat'),h('p',{className:'mute'},'Hanya lembar yang kamu simpan sendiri, maksimal 20, dan hanya ada di browser ini.'),
@@ -497,9 +527,11 @@ function profil(){
       'Draf dan riwayat disimpan di browser hanya jika kamu memilihnya.'),
     h('div',{className:'panel'},h('h3',null,'Data tersimpan'),h('p',{className:'mute'},(baca('draf')!==null?'Ada draf tersimpan':'Tidak ada draf tersimpan')+', '+daftarRiwayat().length+' lembar di Riwayat.'),
       h('button',{className:'btn alt',onclick:()=>{if(confirm('Hapus draf tersimpan dan semua riwayat dari browser ini?')){tulis('draf',null);tulis('riwayat',null);simpan=false;render()}}},'Hapus data tersimpan')),
+    h('div',{className:'panel'},h('h3',null,'Bantuan'),h('button',{type:'button',className:'btn alt',onclick:()=>keHal('panduan')},'Buka Panduan')),
     h('div',{className:'panel'},h('h3',null,'Tentang'),'Prototipe rancangan awal Matriks MetaGuard (M1–M4) untuk penelitian. Belum diuji pada pengguna.')];
 }
 let lama='',hal='beranda',terakhir='beranda0',baruRefleksi=null;
+const KIRIM='Drafmu tetap di browser ini. DOI dikirim ke Crossref hanya saat kamu mengeklik tombol cek DOI. Judul yang kamu ketik dikirim ke Crossref hanya saat kamu mengeklik “Cek judul di Crossref”. Teks sitasi dikirim ke Google Scholar hanya saat kamu mengeklik tautannya. Tautan sumber membuka doi.org hanya saat kamu mengekliknya.';
 const JENIS={sitasi:'Sitasi rekaan',angka:'Angka tidak sesuai',klaim:'Klaim tanpa dukungan'};
 const U={id:null,tanda:{},pilih:null,kirim:false};
 const bukaUji=id=>{U.id=id;U.tanda={};U.pilih=null;U.kirim=false;render();$('gulir').scrollTo(0,0)};
@@ -559,7 +591,7 @@ function menu(){
 function render(){
   const f=document.activeElement&&document.activeElement.getAttribute('data-f');
   menu();
-  const isi=hal==='cek'?[awal,m1,m2,m3,m4,hasil][S.step]:{beranda,uji,riwayat,profil,matriks}[hal];
+  const isi=hal==='cek'?[awal,m1,m2,m3,m4,hasil][S.step]:{beranda,uji,riwayat,profil,matriks,panduan}[hal];
   $('main').replaceChildren(...isi().flat().filter(Boolean));
   baruRefleksi=null;S.cit.forEach(c=>c.baru=false);
   const kini=hal+(hal==='cek'?S.step:hal==='uji'?U.id+String(U.kirim):0),m=$('main');
@@ -571,10 +603,12 @@ function render(){
   }else if(f){const e=document.querySelector('[data-f="'+CSS.escape(f)+'"]');e&&e.focus({preventScroll:true})}
 }
 addEventListener('beforeunload',e=>{if(S.draf.trim()&&!(simpan&&!lama)){e.preventDefault();e.returnValue=''}});
+$('bPanduan').addEventListener('click',()=>keHal('panduan'));
 $('bMatriks').addEventListener('click',()=>keHal('matriks'));
 if(simpan)S.draf=baca('draf')||'';
 $('main').classList.add('masuk');
 render();
+try{if(!sessionStorage.getItem('metaguard:tur'))tur()}catch(e){}
 </script>
 </body>
 </html>

@@ -292,6 +292,14 @@ table.matriks li,table.matriks blockquote,.score button{border-radius:10px}
 .kertas,.kertas *{overflow-wrap:break-word}
 @media(max-width:719px){.kertas{flex:1 1 100%;transform:none;box-shadow:5px 6px 0 rgba(0,0,0,.22)}.hero{padding:20px}}
 [hidden]{display:none!important}
+select{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #cfd6d3;border-radius:10px;padding:10px 12px;margin:4px 0 12px}
+select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.muat{display:flex;gap:10px;align-items:center;margin:14px 0 0;color:var(--mute)}
+.putar{width:16px;height:16px;border-radius:50%;border:2px solid #cfe3de;border-top-color:var(--teal);animation:putar 1s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+.galat{margin:14px 0 0;color:var(--bad);font-weight:600;font-size:14px}
+table.kunci{table-layout:fixed}table.kunci th{text-align:left;padding:0 14px;color:var(--mute)}table.kunci td:first-child{width:50%}
+@media (prefers-reduced-motion: reduce){.putar{animation:none}}
 </style>
 </head>
 <body>
@@ -302,10 +310,10 @@ table.matriks li,table.matriks blockquote,.score button{border-radius:10px}
 <div id="maju" hidden><div class="jalur" role="progressbar" aria-label="Kemajuan pemeriksaan" aria-valuemin="0" aria-valuemax="5"><div class="isi"></div></div><div class="mute" id="majuTeks"></div></div>
 <nav id="nav" aria-label="Langkah pemeriksaan"></nav>
 <p id="ketNav" class="mute" hidden>Hasil: terbuka setelah empat langkah selesai.</p>
-<details class="banner"><summary>Drafmu tetap di browser ini. Lihat apa saja yang dikirim keluar.</summary><p>Drafmu tetap di browser ini. DOI dikirim ke Crossref hanya saat kamu mengeklik tombol cek DOI. Judul yang kamu ketik dikirim ke Crossref hanya saat kamu mengeklik “Cek judul di Crossref”. Teks sitasi dikirim ke Google Scholar hanya saat kamu mengeklik tautannya. Tautan sumber membuka doi.org hanya saat kamu mengekliknya.</p></details>
+<details class="banner"><summary>Drafmu tetap di browser ini. Lihat apa saja yang dikirim keluar.</summary><p>Drafmu tetap di browser ini. DOI dikirim ke Crossref hanya saat kamu mengeklik tombol cek DOI. Judul yang kamu ketik dikirim ke Crossref hanya saat kamu mengeklik “Cek judul di Crossref”. Teks sitasi dikirim ke Google Scholar hanya saat kamu mengeklik tautannya. Tautan sumber membuka doi.org hanya saat kamu mengekliknya. Jika server AI tersedia, membuka Uji Draf mengecek server itu di Vercel; “Buat draf baru (AI)” mengirim hanya pilihan topik (server meneruskannya ke Gemini), dan “Kirim dan lihat kunci” mengirim nomor kalimat serta jenis yang kamu tandai. Alamat IP dipakai dalam bentuk acak untuk membatasi jumlah permintaan.</p></details>
 <div id="umum" class="sr" aria-live="polite"></div>
 <main id="main"></main>
-<footer>Prototipe rancangan awal, belum diuji pada pengguna. MetaGuard tidak mendeteksi tulisan buatan AI dan tidak menilai pelanggaran. Skor diberikan oleh kamu sendiri.<br>Drafmu tetap di browser ini. DOI dikirim ke Crossref hanya saat kamu mengeklik tombol cek DOI. Judul yang kamu ketik dikirim ke Crossref hanya saat kamu mengeklik “Cek judul di Crossref”. Teks sitasi dikirim ke Google Scholar hanya saat kamu mengeklik tautannya. Tautan sumber membuka doi.org hanya saat kamu mengekliknya.</footer>
+<footer>Prototipe rancangan awal, belum diuji pada pengguna. MetaGuard tidak mendeteksi tulisan buatan AI dan tidak menilai pelanggaran. Skor diberikan oleh kamu sendiri.<br>Drafmu tetap di browser ini. DOI dikirim ke Crossref hanya saat kamu mengeklik tombol cek DOI. Judul yang kamu ketik dikirim ke Crossref hanya saat kamu mengeklik “Cek judul di Crossref”. Teks sitasi dikirim ke Google Scholar hanya saat kamu mengeklik tautannya. Tautan sumber membuka doi.org hanya saat kamu mengekliknya. Jika server AI tersedia, membuka Uji Draf mengecek server itu di Vercel; “Buat draf baru (AI)” mengirim hanya pilihan topik (server meneruskannya ke Gemini), dan “Kirim dan lihat kunci” mengirim nomor kalimat serta jenis yang kamu tandai. Alamat IP dipakai dalam bentuk acak untuk membatasi jumlah permintaan.</footer>
 </div>
 </div>
 <nav id="tabbar" aria-label="Menu utama"></nav>
@@ -654,7 +662,7 @@ function riwayat(){
 }
 function profil(){
   return [h('h2',{tabIndex:-1},'Profil'),h('div',{className:'panel'},h('h3',null,'Tanpa akun'),'MetaGuard tidak meminta nama, surel, atau kata sandi.'),
-    h('div',{className:'panel'},h('h3',null,'Ke mana datamu pergi'),h('p',null,'Drafmu tetap di browser ini. DOI dikirim ke Crossref hanya saat kamu mengeklik tombol cek DOI. Judul yang kamu ketik dikirim ke Crossref hanya saat kamu mengeklik “Cek judul di Crossref”. Teks sitasi dikirim ke Google Scholar hanya saat kamu mengeklik tautannya. Tautan sumber membuka doi.org hanya saat kamu mengekliknya.'),
+    h('div',{className:'panel'},h('h3',null,'Ke mana datamu pergi'),h('p',null,'Drafmu tetap di browser ini. DOI dikirim ke Crossref hanya saat kamu mengeklik tombol cek DOI. Judul yang kamu ketik dikirim ke Crossref hanya saat kamu mengeklik “Cek judul di Crossref”. Teks sitasi dikirim ke Google Scholar hanya saat kamu mengeklik tautannya. Tautan sumber membuka doi.org hanya saat kamu mengekliknya. Jika server AI tersedia, membuka Uji Draf mengecek server itu di Vercel; “Buat draf baru (AI)” mengirim hanya pilihan topik (server meneruskannya ke Gemini), dan “Kirim dan lihat kunci” mengirim nomor kalimat serta jenis yang kamu tandai. Alamat IP dipakai dalam bentuk acak untuk membatasi jumlah permintaan.'),
       'Draf dan riwayat disimpan di browser hanya jika kamu memilihnya.'),
     h('div',{className:'panel'},h('h3',null,'Data tersimpan'),h('p',{className:'mute'},(baca('draf')!==null?'Ada draf tersimpan':'Tidak ada draf tersimpan')+', '+daftarRiwayat().length+' lembar di Riwayat.'),
       h('button',{className:'btn alt',onclick:()=>{if(confirm('Hapus draf tersimpan dan semua riwayat dari browser ini?')){tulis('draf',null);tulis('riwayat',null);simpan=false;render()}}},'Hapus data tersimpan')),
@@ -662,10 +670,66 @@ function profil(){
     h('div',{className:'panel'},h('h3',null,'Tentang'),'Prototipe rancangan awal Matriks MetaGuard (M1–M4) untuk penelitian. Belum diuji pada pengguna.')];
 }
 let lama='',hal='beranda',terakhir='beranda0',baruRefleksi=null;
-const KIRIM='Drafmu tetap di browser ini. DOI dikirim ke Crossref hanya saat kamu mengeklik tombol cek DOI. Judul yang kamu ketik dikirim ke Crossref hanya saat kamu mengeklik “Cek judul di Crossref”. Teks sitasi dikirim ke Google Scholar hanya saat kamu mengeklik tautannya. Tautan sumber membuka doi.org hanya saat kamu mengekliknya.';
+const KIRIM='Drafmu tetap di browser ini. DOI dikirim ke Crossref hanya saat kamu mengeklik tombol cek DOI. Judul yang kamu ketik dikirim ke Crossref hanya saat kamu mengeklik “Cek judul di Crossref”. Teks sitasi dikirim ke Google Scholar hanya saat kamu mengeklik tautannya. Tautan sumber membuka doi.org hanya saat kamu mengekliknya. Jika server AI tersedia, membuka Uji Draf mengecek server itu di Vercel; “Buat draf baru (AI)” mengirim hanya pilihan topik (server meneruskannya ke Gemini), dan “Kirim dan lihat kunci” mengirim nomor kalimat serta jenis yang kamu tandai. Alamat IP dipakai dalam bentuk acak untuk membatasi jumlah permintaan.';
 const JENIS={sitasi:'Sitasi rekaan',angka:'Angka tidak sesuai',klaim:'Klaim tanpa dukungan'};
 const U={id:null,tanda:{},pilih:null,kirim:false};
-const bukaUji=id=>{U.id=id;U.tanda={};U.pilih=null;U.kirim=false;render();$('gulir').scrollTo(0,0)};
+/* ---------- mode AI ---------- */
+// Isi dengan alamat proyek Vercel (contoh: 'https://nama-proyek.vercel.app') dan tambahkan juga ke connect-src.
+const API_VERCEL='';
+const API=location.hostname.endsWith('.vercel.app')||window.UJI_API_SAMA?'':API_VERCEL;
+const ADA_API=Boolean(API)||location.hostname.endsWith('.vercel.app')||Boolean(window.UJI_API_SAMA);
+const TOPIK=['Tidur pada pekan ujian','Membaca di kertas dan di layar','Belajar kelompok'];
+const JENIS_AI={sitasi:'Sitasi tidak sesuai',angka:'Angka tidak sesuai',klaim:'Klaim melampaui bukti'};
+const AI={status:ADA_API?'belum':'mati',draf:null,hasil:null,muat:'',pesan:'',topik:TOPIK[0]};
+const gambarUji=()=>{if(hal==='uji')render()};
+async function panggilApi(jalur,isi){
+  const r=await fetch(API+jalur,isi?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(isi),signal:AbortSignal.timeout(15000)}:{signal:AbortSignal.timeout(8000)});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok||!j){const g=new Error((j&&j.galat)||'Server AI tidak bisa dihubungi.');g.status=r.status;throw g}
+  return j;
+}
+async function cekServer(){
+  AI.status='cek';
+  try{await panggilApi('/api/draft');AI.status='ada'}catch(e){AI.status='mati'}
+  gambarUji();
+}
+const pesanGagal=e=>e.name==='TimeoutError'?'Server AI terlalu lama menjawab (lebih dari 15 detik).':e.status?e.message:'Server AI tidak bisa dihubungi.';
+async function buatDraf(){
+  if(AI.muat||AI.draf&&!AI.hasil)return;
+  AI.muat='Membuat draf…';AI.pesan='';gambarUji();
+  try{
+    const j=await panggilApi('/api/draft',{topic:AI.topik});
+    if(typeof j.draftId!=='string'||!Array.isArray(j.kalimat)||!Array.isArray(j.sumber))throw new Error('format');
+    AI.draf={id:'ai',ai:true,draftId:j.draftId,judul:AI.topik,kalimat:j.kalimat.map(t=>({t:String(t)})),sumber:j.sumber.map(x=>x.penulis+' ('+x.tahun+'), (rekaan): '+x.temuan)};
+    AI.hasil=null;AI.muat='';if(hal==='uji')bukaUji('ai');
+  }catch(e){AI.muat='';AI.pesan=pesanGagal(e)+' Gunakan draf statis di bawah.';U.id=null;gambarUji()}
+}
+async function bukaKunci(){
+  const d=AI.draf;if(AI.muat)return;
+  AI.muat='Membuka kunci…';AI.pesan='';gambarUji();
+  try{
+    const j=await panggilApi('/api/reveal',{draftId:d.draftId,tanda:Object.keys(U.tanda).map(i=>({i:Number(i),jenis:U.tanda[i]}))});
+    if(AI.draf!==d)return;
+    AI.hasil=j;AI.muat='';U.kirim=true;gambarUji();$('gulir').scrollTo(0,0);
+  }catch(e){
+    AI.muat='';
+    if(e.status===410){AI.draf=null;U.id=null;AI.pesan=e.message+' Buat draf baru.'}else AI.pesan=pesanGagal(e)+' Jawabanmu masih ada; coba kirim lagi.';
+    gambarUji();
+  }
+}
+const buangDraf=()=>{AI.draf=null;AI.hasil=null;bukaUji(null)};
+const statusAI=()=>h('div',{className:'status-ai','aria-live':'polite'},AI.muat?h('p',{className:'muat'},h('span',{className:'putar','aria-hidden':'true'}),AI.muat):null,!AI.muat&&AI.pesan?h('p',{className:'galat'},AI.pesan):null);
+function kartuAI(){
+  if(AI.status==='belum')cekServer();
+  const ada=AI.status==='ada',berjalan=AI.draf&&!AI.hasil;
+  const pilih=h('select',{id:'topik','data-f':'topik',onchange:e=>AI.topik=e.target.value},TOPIK.map(t=>h('option',{value:t,selected:t===AI.topik},t)));
+  return h('section',{className:'panel kartu-ai'},h('h3',null,'Draf baru dari AI'),h('p',{className:'mute'},'Draf dibuat AI. Sumber bersifat rekaan.'),
+    ada?[h('label',{className:'label',for:'topik'},'Topik'),pilih,h('div',{className:'row'},h('button',{type:'button',className:'btn','data-f':'buat',disabled:Boolean(AI.muat)||berjalan,onclick:buatDraf},'Buat draf baru (AI)'),
+        berjalan?h('button',{type:'button',className:'btn alt',onclick:()=>bukaUji('ai')},'Lanjutkan draf AI'):null,berjalan?h('button',{type:'button',className:'link',onclick:buangDraf},'Buang draf ini'):null)]
+      :[h('button',{type:'button',className:'btn',disabled:true},'Buat draf baru (AI)'),h('p',{className:'mute',style:'margin:10px 0 0'},AI.status==='mati'?'Mode AI belum tersedia. Draf statis di bawah tetap bisa dipakai.':'Mengecek server AI…')],
+    statusAI());
+}
+const bukaUji=id=>{if(id==='ai'&&AI.hasil){U.id=id;U.kirim=true;render();$('gulir').scrollTo(0,0);return}U.id=id;U.tanda={};U.pilih=null;U.kirim=false;render();$('gulir').scrollTo(0,0)};
 function nilaiUji(d,tanda){
   const r={ditemukan:[],terlewat:[],alarm:[]};
   d.kalimat.forEach((k,i)=>{if(k.salah)(tanda[i]?r.ditemukan:r.terlewat).push(i);else if(tanda[i])r.alarm.push(i)});
@@ -674,8 +738,8 @@ function nilaiUji(d,tanda){
 function uji(){
   const semua=window.UJI_DRAF;
   if(!Array.isArray(semua))return [h('h2',{tabIndex:-1},'Uji Draf'),h('div',{className:'panel'},'File uji-draf.js tidak termuat. Pastikan ia berada di folder yang sama.')];
-  const d=semua.find(x=>x.id===U.id);
-  if(!d)return [h('h2',{tabIndex:-1},'Uji Draf'),h('span',{className:'cap'},'SEMUA SUMBER REKAAN'),h('p',null,'Latihan menemukan kesalahan yang sengaja ditanam. Semua studi, penulis, dan angka di sini rekaan.'),h('div',{className:'panel'},'Hasil Uji Draf tidak disimpan. Penyimpanan akan ada di Fase 2.'),
+  const d=U.id==='ai'?AI.draf:semua.find(x=>x.id===U.id),jenis=d&&d.ai?JENIS_AI:JENIS;
+  if(!d)return [h('h2',{tabIndex:-1},'Uji Draf'),h('span',{className:'cap'},'SEMUA SUMBER REKAAN'),h('p',null,'Latihan menemukan kesalahan yang sengaja ditanam. Semua studi, penulis, dan angka di sini rekaan.'),h('div',{className:'panel'},'Hasil Uji Draf tidak disimpan. Penyimpanan akan ada di Fase 2.'),kartuAI(),h('h3',null,'Draf statis'),
     semua.map(x=>h('div',{className:'item'},h('h3',null,x.judul),h('button',{type:'button',className:'btn alt kecil','aria-label':'Mulai draf '+x.judul,onclick:()=>bukaUji(x.id)},'Mulai')))];
   const sumber=h('div',{className:'panel sumber'},h('span',{className:'cap'},'REKAAN'),h('h3',null,'Sumber yang tersedia (rekaan)'),h('ul',null,d.sumber.map(x=>h('li',null,x))));
   const kembali=h('button',{type:'button',className:'btn alt',onclick:()=>bukaUji(null)},'Daftar draf');
@@ -684,10 +748,22 @@ function uji(){
     return [h('h2',{tabIndex:-1},d.judul),h('p',{className:'mute'},'Bandingkan tiap kalimat dengan sumber. Ketuk kalimat yang menurutmu keliru, lalu pilih jenisnya.'),sumber,
       d.kalimat.map((k,i)=>h('div',{className:'kal'+(U.tanda[i]?' ditandai':'')},
         h('button',{type:'button',className:'teks','data-f':'kal'+i,'aria-expanded':String(U.pilih===i),onclick:()=>{U.pilih=U.pilih===i?null:i;render()}},k.t),
-        U.tanda[i]?h('span',{className:'tag bad'},JENIS[U.tanda[i]]):null,
-        U.pilih===i?h('div',{className:'row',style:'margin-top:10px'},Object.keys(JENIS).map(j=>h('button',{type:'button',className:'chip','data-f':'j'+i+j,'aria-pressed':String(U.tanda[i]===j),onclick:()=>{U.tanda[i]=j;U.pilih=null;render();const e=document.querySelector('[data-f="kal'+i+'"]');e&&e.focus()}},JENIS[j])),
+        U.tanda[i]?h('span',{className:'tag bad'},jenis[U.tanda[i]]):null,
+        U.pilih===i?h('div',{className:'row',style:'margin-top:10px'},Object.keys(jenis).map(j=>h('button',{type:'button',className:'chip','data-f':'j'+i+j,'aria-pressed':String(U.tanda[i]===j),onclick:()=>{U.tanda[i]=j;U.pilih=null;render();const e=document.querySelector('[data-f="kal'+i+'"]');e&&e.focus()}},jenis[j])),
           U.tanda[i]?h('button',{type:'button',className:'link',onclick:()=>{delete U.tanda[i];U.pilih=null;render()}},'Hapus tanda'):null):null)),
-      h('div',{className:'row end'},kembali,h('button',{type:'button',className:'btn',onclick:()=>{U.kirim=true;render();$('gulir').scrollTo(0,0)}},'Kirim jawaban ('+n+' ditandai)'))];
+      d.ai?statusAI():null,
+      h('div',{className:'row end'},kembali,d.ai?h('button',{type:'button',className:'btn','data-f':'kunci',disabled:Boolean(AI.muat),onclick:bukaKunci},'Kirim dan lihat kunci ('+n+' ditandai)')
+        :h('button',{type:'button',className:'btn',onclick:()=>{U.kirim=true;render();$('gulir').scrollTo(0,0)}},'Kirim jawaban ('+n+' ditandai)'))];
+  }
+  if(d.ai){
+    const r=AI.hasil,nama=x=>JENIS_AI[x]||x;
+    const tabel=(judul,isi,ket)=>[h('h3',{style:'margin-top:18px'},judul+': '+isi.length),isi.length?h('table',{className:'kunci'},h('thead',null,h('tr',null,h('th',{scope:'col'},'Kalimat'),h('th',{scope:'col'},'Penjelasan'))),
+      h('tbody',null,isi.map(x=>h('tr',null,h('td',null,d.kalimat[x.i]?d.kalimat[x.i].t:''),h('td',null,ket(x)))))):null];
+    return [h('h2',{tabIndex:-1},'Hasil temuanmu'),h('p',{className:'mute'},d.judul+'. Draf dan kunci dibuat AI, jadi bisa keliru. Ini latihan, bukan nilai drafmu.'),
+      tabel('Ditemukan',r.ditemukan,x=>x.penjelasan+' Jenis: '+nama(x.jenis)+(x.dipilih===x.jenis?' (pilihanmu sesuai).':' (kamu memilih '+nama(x.dipilih)+').')),
+      tabel('Terlewat',r.terlewat,x=>x.penjelasan+' Jenis: '+nama(x.jenis)+'.'),
+      tabel('Alarm keliru',r.alarm,()=>'Menurut kunci, kalimat ini tidak mengandung kesalahan.'),
+      sumber,kartuAI(),h('div',{className:'row end'},h('button',{type:'button',className:'btn alt',onclick:()=>bukaUji(null)},'Daftar draf'))];
   }
   const r=nilaiUji(d,U.tanda);
   const blok=(judul,idx,isi)=>[h('h3',{style:'margin-top:18px'},judul+': '+idx.length),...idx.map(i=>h('div',{className:'item'},h('div',{className:'ctx'},d.kalimat[i].t),h('p',{className:'mute',style:'margin:8px 0 0'},isi(i))))];
@@ -727,7 +803,7 @@ function render(){
   $('main').replaceChildren(...(samping?[h('div',{className:'dua kerja'},naskahSamping(),h('div',null,bagian))]:bagian));
   document.querySelector('.wrap').classList.toggle('sempit',!(samping||hal==='beranda'||hal==='matriks'||(hal==='cek'&&S.step===0)));
   baruRefleksi=null;S.cit.forEach(c=>c.baru=false);
-  const kini=hal+(hal==='cek'?S.step:hal==='uji'?U.id+String(U.kirim):0),m=$('main');
+  const kini=hal+(hal==='cek'?S.step:hal==='uji'?U.id+String(U.kirim)+(U.id==='ai'&&AI.draf?AI.draf.draftId:''):0),m=$('main');
   m.classList.remove('masuk');
   if(kini!==terakhir){void m.offsetWidth;m.classList.add('masuk')}
   if(kini!==terakhir){

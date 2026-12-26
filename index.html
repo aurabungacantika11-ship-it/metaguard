@@ -173,17 +173,97 @@ dialog::backdrop{background:rgba(36,48,58,.45)}
 .quick>div{display:flex;flex-direction:column;align-items:flex-start;border:1.5px dashed rgba(82,96,106,.35)}
 .quick .status{margin-top:auto;padding-top:8px;font-weight:700;font-size:12px}
 @media(max-width:719px){#nav,#ketNav{display:none}}
+/* ---- gaya akhir: hero gelap, lembar naskah, lencana tegas ---- */
+:root{--sh:0 14px 34px -22px rgba(20,40,50,.35);--line:#e6e8e6}
+.d0{--c:#4f46e5;--bg:#eef0fe;--fg:#312e81}.d1{--c:#0f766e;--bg:#e6f7f3;--fg:#134e4a}.d2{--c:#b45309;--bg:#fdf3e0;--fg:#713f12}.d3{--c:#be123c;--bg:#fdecef;--fg:#881337}
+html{background:#fbfaf6}
+body{background:linear-gradient(90deg,#eef6f2 0%,#fbfaf6 28%,#fbfaf6 72%,#fdf3e8 100%)}
+.wrap{max-width:780px}.wrap.lebar{max-width:1140px}
+header{border-bottom:1px solid var(--line);margin-bottom:14px}
+.logo{background:linear-gradient(140deg,#134e4a,#14b8a6);box-shadow:0 8px 18px -8px rgba(15,118,110,.6)}
+.logo svg{width:30px;height:30px}
+.nama{color:#10302d;font-size:23px}
+.badge{background:#fef3c7;color:#854d0e;border:1px solid #fde68a}
+button.btn{border-radius:13px;background:linear-gradient(95deg,#0f766e,#0d7f73);border-color:#0f766e}
+button.btn.alt{background:#fff;border-color:#d8dfdc}
+button.btn.gelap{background:#1f4a45;border-color:#1f4a45}
+button.btn:disabled{background:#e3e5e4;border-color:#e3e5e4}
+.banner{background:none;box-shadow:none;padding:0;margin-bottom:14px;font-size:12.5px}
+.banner summary{cursor:pointer}.banner p{margin:6px 0 0}
+.item,.panel,.score,.lembar,.audit{border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.hero{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;color:#fff;border-radius:28px;padding:clamp(22px,4vw,44px);margin-bottom:22px;
+  background:radial-gradient(60% 90% at 45% 100%,rgba(56,120,170,.55),transparent 70%),linear-gradient(105deg,#111a33 0%,#312e81 34%,#1e5a7a 55%,#0f766e 76%,#b45309 112%)}
+.hero>div:first-child{flex:1 1 300px;max-width:700px}
+.hero h1{font-size:clamp(30px,5.4vw,46px);color:#fff;margin:14px 0 10px}
+.hero h1 em{font-style:normal;color:#fcd34d}
+.hero p{color:#e4e7f5}
+.heroCap{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fde68a;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);border-radius:99px;padding:6px 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;border-radius:10px;padding:5px 11px 5px 7px;background:color-mix(in srgb,var(--c) 45%,transparent);border:1px solid rgba(255,255,255,.22)}
+.chips b{width:19px;height:19px;border-radius:50%;background:#fff;color:var(--fg);display:grid;place-items:center;font-size:11px}
+.heroAksi{display:flex;flex-direction:column;gap:12px;min-width:210px}
+.heroAksi button{font:600 14.5px var(--font);cursor:pointer;color:#fff;background:rgba(10,20,30,.32);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:13px 20px}
+.heroAksi button:hover{background:rgba(10,20,30,.5)}
+.heroAksi button:focus-visible{outline-color:#fff}
+.dua{display:grid;gap:22px;align-items:start;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.dua{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.samping{position:sticky;top:8px;max-height:calc(100dvh - 40px);overflow:auto}}
+.lembar{overflow:hidden;margin-bottom:14px}
+.samping{overflow:auto}
+.lembarAtas{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);background:#f7f8f6}
+.lembarAtas h3{margin:0;color:#134e4a}
+.lembar textarea{border:0;border-radius:0;padding:20px 22px;display:block;line-height:1.85}
+.lembar textarea:focus{outline:2px solid var(--teal);outline-offset:-2px}
+.lembarBawah{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);background:#f7f8f6}
+.lembarOpsi{padding:0 18px 14px;background:#f7f8f6}
+.hitung{font-size:12.5px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:9px;padding:4px 11px}
+.naskahIsi{white-space:pre-wrap;overflow-wrap:anywhere;padding:18px 22px;line-height:1.9;max-height:38vh;overflow:auto}
+@media(min-width:900px){.naskahIsi{max-height:none}}
+.legenda{padding:0 22px 12px;margin:0;font-size:12px}
+mark.s{background:#e0e3ff;border-bottom:2px solid #4f46e5}
+mark.n{background:#fdeaa8;border-bottom:2px solid #b45309}
+.audit{padding:18px}
+.quick{grid-template-columns:1fr;gap:10px;margin:8px 0 0}
+.quick>*{display:flex!important;flex-direction:row!important;gap:13px;align-items:flex-start!important;border-radius:16px;box-shadow:none;width:100%}
+.quick>button{border:1px solid color-mix(in srgb,var(--c) 35%,#fff)}
+.quick>div{border:1px dashed color-mix(in srgb,var(--c) 40%,#fff)}
+.teksKartu{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lencana{display:inline-grid;place-items:center;flex:none;min-width:40px;height:30px;border-radius:10px;background:var(--c);color:#fff;font-weight:700;font-size:13px;padding:0 8px}
+.head{align-items:flex-start}.head .lencana{margin-bottom:8px}
+h2{color:#111a33}
+.score button{border-radius:15px}
+.score button b{border-radius:10px}
+.score button:nth-of-type(1) b{background:#fde4e8;color:#9f1239}
+.score button:nth-of-type(2) b{background:#fdf0d0;color:#854d0e}
+.score button:nth-of-type(3) b{background:#d5f5ec;color:#115e59}
+.score button[aria-pressed=true] b{background:#fff;color:#0f766e}
+.follow{border:1px solid color-mix(in srgb,var(--c) 30%,#fff)}
+.kal{background:#fff}
+table.matriks tr .lencana{margin:0 8px 6px 0}
+table.matriks td:first-child{background:#fff;color:var(--ink)}
+table.matriks ol{list-style:none;padding:0;display:grid;gap:8px}
+table.matriks li{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:13px;padding:9px 11px}
+table.matriks li b{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;flex:none;font-size:12px}
+.n0{background:#fde4e8;color:#9f1239}.n1{background:#fdf0d0;color:#854d0e}.n2{background:#d5f5ec;color:#115e59}
+table.matriks blockquote{margin:0;font-style:italic;background:var(--bg);color:var(--fg);border:1px solid color-mix(in srgb,var(--c) 30%,#fff);border-radius:15px;padding:13px}
+@media(min-width:720px){table.matriks{border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--sh)}
+ table.matriks th{padding:14px 12px;background:#f7f8f6;border-bottom:1px solid var(--line)}
+ table.matriks td,table.matriks td:first-child{border-radius:0;border-bottom:1px solid var(--line)}}
+@media(max-width:719px){table.matriks td:first-child{background:#f7f8f6}}
+/* layar lebar: menu pindah ke header */
+@media(min-width:1100px){#tabbar{position:fixed;top:20px;left:50%;transform:translateX(-50%);width:520px;margin:0;box-shadow:none;border:1px solid var(--line);padding:4px;border-radius:16px}
+ #tabbar button{flex-direction:row;justify-content:center;gap:7px;border-radius:12px;padding:8px 0;font-size:12.5px}#tabbar svg{width:17px;height:17px}
+ header{min-height:82px}}
 </style>
 </head>
 <body>
-<div class="blob a" aria-hidden="true"></div><div class="blob b" aria-hidden="true"></div><div class="blob c" aria-hidden="true"></div>
+
 <div id="gulir">
 <div class="wrap">
-<header><div class="brand"><span class="logo"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><div class="nama">MetaGuard<span class="badge">M1–M4</span></div><div class="sub">Cek Dulu, Baru Kumpul • Intervensi Metakognitif</div></div></div><div class="aksi"><button type="button" class="btn alt kecil" id="bMatriks">Tabel Matriks</button><button type="button" class="btn alt kecil" id="bPanduan">Panduan</button></div></header>
+<header><div class="brand"><span class="logo"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="#fde68a" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12l2.5 2.5 4.5-5"/><circle cx="19" cy="4.5" r="2.2" fill="#fbbf24"/></svg></span><div><div class="nama">MetaGuard<span class="badge">M1–M4</span></div><div class="sub">Cek Dulu, Baru Kumpul • Intervensi Metakognitif</div></div></div><div class="aksi"><button type="button" class="btn alt kecil" id="bMatriks">Tabel Matriks</button><button type="button" class="btn kecil gelap" id="bPanduan">Panduan</button></div></header>
 <div id="maju" hidden><div class="jalur" role="progressbar" aria-label="Kemajuan pemeriksaan" aria-valuemin="0" aria-valuemax="5"><div class="isi"></div></div><div class="mute" id="majuTeks"></div></div>
 <nav id="nav" aria-label="Langkah pemeriksaan"></nav>
 <p id="ketNav" class="mute" hidden>Hasil: terbuka setelah empat langkah selesai.</p>
-<div class="banner" role="note"><b>Yang dikirim keluar:</b> Drafmu tetap di browser ini. DOI dikirim ke Crossref hanya saat kamu mengeklik tombol cek DOI. Judul yang kamu ketik dikirim ke Crossref hanya saat kamu mengeklik “Cek judul di Crossref”. Teks sitasi dikirim ke Google Scholar hanya saat kamu mengeklik tautannya. Tautan sumber membuka doi.org hanya saat kamu mengekliknya.</div>
+<details class="banner"><summary>Drafmu tetap di browser ini. Lihat apa saja yang dikirim keluar.</summary><p>Drafmu tetap di browser ini. DOI dikirim ke Crossref hanya saat kamu mengeklik tombol cek DOI. Judul yang kamu ketik dikirim ke Crossref hanya saat kamu mengeklik “Cek judul di Crossref”. Teks sitasi dikirim ke Google Scholar hanya saat kamu mengeklik tautannya. Tautan sumber membuka doi.org hanya saat kamu mengekliknya.</p></details>
 <div id="umum" class="sr" aria-live="polite"></div>
 <main id="main"></main>
 <footer>Prototipe rancangan awal, belum diuji pada pengguna. MetaGuard tidak mendeteksi tulisan buatan AI dan tidak menilai pelanggaran. Skor diberikan oleh kamu sendiri.<br>Drafmu tetap di browser ini. DOI dikirim ke Crossref hanya saat kamu mengeklik tombol cek DOI. Judul yang kamu ketik dikirim ke Crossref hanya saat kamu mengeklik “Cek judul di Crossref”. Teks sitasi dikirim ke Google Scholar hanya saat kamu mengeklik tautannya. Tautan sumber membuka doi.org hanya saat kamu mengekliknya.</footer>
@@ -271,18 +351,6 @@ const IKON={
   hasil:[garis('M6 3h9l4 4v14H6zM9 13l2 2 4-4')]
 };
 const YAKIN=[['Sangat yakin','#cff2e4','M18 34q10 11 20 0'],['Yakin','#e2f5c6','M21 35q7 7 14 0'],['Netral','#ffe3cc','M20 37h16'],['Ragu','#e4e0fa','M20 37q4-5 8 0t8 0'],['Tidak yakin','#fbdde8','M20 40q8-9 16 0']];
-const ungu='#7a5cc7',hijau='#1f8a6a',coklat='#b06a22',merah='#c2456b';
-const g=(d,c,isi)=>['path',{d,fill:isi||'none',stroke:c,'stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round'}];
-const o=(cx,cy,r,c,isi)=>['circle',{cx,cy,r,fill:isi||'none',stroke:c,'stroke-width':2}];
-const ILUS={
-  draf:[g('M22 12h38l16 16v60H22z','#1F6F6B','#fff'),g('M60 12v16h16','#1F6F6B','#e2f2ee'),g('M32 40h28M32 52h32M32 64h18','#9bc9c0'),g('M56 82l4-13 24-24 9 9-24 24z',coklat,'#ffe9d2')],
-  m1:[g('M14 24h40a6 6 0 016 6v22a6 6 0 01-6 6H14a6 6 0 01-6-6V30a6 6 0 016-6z',ungu,'#ece7fd'),g('M46 52h40a6 6 0 016 6v22a6 6 0 01-6 6H46a6 6 0 01-6-6V58a6 6 0 016-6z',ungu,'#fff'),g('M18 36h24M18 46h16M52 68h28M52 76h18',ungu),g('M68 22c10 0 16 6 16 16M80 34l4 5 5-4',ungu)],
-  m2:[g('M14 84h72',hijau),g('M20 84V58h12v26M40 84V40h12v44M60 84V66h12v18',hijau,'#d9f3e6'),o(66,34,17,hijau,'#fff'),g('M78 46l12 12',hijau),g('M58 38l6-7 5 4 7-8',hijau)],
-  m3:[g('M14 18h44a8 8 0 018 8v18a8 8 0 01-8 8H34L22 62v-10h-8a8 8 0 01-8-8V26a8 8 0 018-8z',coklat,'#ffe9d2'),g('M46 50h40a8 8 0 018 8v16a8 8 0 01-8 8h-6v10L68 82H46a8 8 0 01-8-8V58a8 8 0 018-8z',coklat,'#fff'),g('M20 30h30M20 40h18M50 62h30M50 70h18',coklat)],
-  m4:[g('M50 14v10',merah),o(50,11,4,merah,'#fde0ea'),g('M28 24h44a12 12 0 0112 12v24a12 12 0 01-12 12H28a12 12 0 01-12-12V36a12 12 0 0112-12z',merah,'#fde0ea'),o(37,45,4,merah,merah),o(63,45,4,merah,merah),g('M39 59q11 9 22 0',merah),g('M34 72v10h32V72',merah,'#fff'),g('M84 58c9-2 10-12 8-20',merah)],
-  hasil:[g('M22 10h56v80H22z','#1F6F6B','#fff'),g('M34 30h32M34 42h32M34 54h18','#9bc9c0'),o(66,70,18,'#1F6F6B','#d9f3e6'),g('M58 70l6 6 11-12','#1F6F6B')]
-};
-const ilus=k=>{const e=svg(ILUS[k],'0 0 100 100');e.setAttribute('class','ilus');return e};
 function wajah(k,judul){
   return h('section',{className:'panel'},h('h3',null,judul),h('p',{className:'mute'},'Opsional. Ini bukan skor, hanya catatan untukmu sendiri.'),
     h('div',{className:'faces',role:'group','aria-label':judul},YAKIN.map((y,i)=>h('button',{type:'button','data-f':'yakin'+k+i,'aria-pressed':String(yakin[k]===i),onclick:()=>{yakin[k]=yakin[k]===i?null:i;render()}},
@@ -313,7 +381,7 @@ function kaki(i){
     h('button',{className:'btn',id:'lanjut',disabled:!siap(i),'aria-describedby':i===3?'ketHasil':'',onclick:()=>go(S.step+1)},i===3?'Lihat lembar hasil':'Lanjut'));
   return i===3?[baris,h('p',{className:'mute kanan',id:'ketHasil',hidden:[0,1,2,3].every(siap)},'Terbuka setelah empat langkah selesai.')]:baris;
 }
-const kepala=i=>[h('div',{className:'head d'+i},h('div',{className:'teksKepala'},h('span',{className:'kode'},DIM[i].c),h('h2',{tabIndex:-1},DIM[i].c+'. '+DIM[i].t),h('p',{className:'mute'},DIM[i].f)),ilus('m'+(i+1)))];
+const kepala=i=>[h('div',{className:'head d'+i},h('div',{className:'teksKepala'},h('span',{className:'lencana'},DIM[i].c),h('h2',{tabIndex:-1},DIM[i].c+'. '+DIM[i].t),h('p',{className:'mute'},DIM[i].f)))];
 const centang=(v,label,fn,kunci)=>h('label',{className:'check'},h('input',{type:'checkbox',checked:v,'data-f':kunci||label,onchange:e=>fn(e.target.checked)}),h('span',null,label));
 function takAda(i,apa){
   return centang(S.na[i],'Draf ini memang tidak memuat '+apa+' (lewati skor)',v=>{S.na[i]=v;if(v)S.skor[i]=null;render()});
@@ -439,7 +507,7 @@ function hasil(){
   const salin=h('button',{className:'btn',onclick:async()=>{try{await navigator.clipboard.writeText(laporan());salin.textContent='Tersalin'}catch(e){salin.textContent='Gagal, pakai Cetak'}}},'Salin lembar');
   const arsip=h('button',{className:'btn alt',onclick:()=>{const r=daftarRiwayat();r.unshift({w:new Date().toLocaleString('id-ID'),isi:laporan()});
     arsip.textContent=tulis('riwayat',JSON.stringify(r.slice(0,20)))?'Tersimpan di Riwayat':'Gagal menyimpan';arsip.disabled=true}},'Simpan ke Riwayat');
-  return [h('div',{className:'head'},h('div',{className:'teksKepala'},h('h2',{tabIndex:-1},'Lembar hasil'),h('p',{className:'mute'},'Sengaja tanpa skor total atau cap "lolos". Lihat tiap dimensi.')),ilus('hasil')),h('table',null,h('tbody',null,rows)),
+  return [h('div',{className:'head'},h('div',{className:'teksKepala'},h('h2',{tabIndex:-1},'Lembar hasil'),h('p',{className:'mute'},'Sengaja tanpa skor total atau cap "lolos". Lihat tiap dimensi.'))),h('table',null,h('tbody',null,rows)),
     wajah(1,'Sekarang, seberapa yakin kamu dengan drafmu?'),h('h3',{style:'margin-top:18px'},'Sebelum dikumpulkan'),sisa.length?h('ul',null,sisa.map(s=>h('li',null,s))):h('p',null,'Tidak ada butir yang tertinggal di daftar.'),
     h('div',{className:'row end noprint'},h('button',{className:'btn alt',onclick:()=>go(4)},'Kembali'),salin,arsip,h('button',{className:'btn alt',onclick:()=>print()},'Cetak / PDF'),
       h('button',{className:'link',onclick:()=>{if(confirm('Hapus semua isian dan mulai draf baru?')){reset();yakin=[null,null];lama='';tulis('draf',simpan?'':null);go(0)}}},'Mulai draf baru'))];
@@ -452,36 +520,57 @@ function tanya(judul,isi,ya,lanjut,sesudah){
   d.addEventListener('close',()=>{d.remove();if(pilih)lanjut();sesudah()});
   document.body.append(d);d.showModal();
 }
-function awal(){
-  const n=h('span',{className:'mute'},kata(S.draf)+' kata');
-  const b=h('button',{className:'btn',disabled:kata(S.draf)<30,onclick:mulai},'Mulai periksa');
-  const dl=h('button',{className:'link',hidden:!S.draf.trim(),onclick:()=>unduh('draf-metaguard.txt',S.draf)},'Unduh draf (.txt)');
-  const t=h('textarea',{rows:10,id:'draf',value:S.draf,placeholder:'Tempel 1 sampai 3 paragraf tugasmu di sini (minimal 30 kata).','aria-label':'Draf tugas',
-    oninput:e=>{S.draf=e.target.value;n.textContent=kata(S.draf)+' kata';b.disabled=kata(S.draf)<30;dl.hidden=!S.draf.trim();simpanDraf();menu()}});
-  return [h('div',{className:'head'},h('div',{className:'teksKepala'},h('h2',{tabIndex:-1},'Drafmu'),h('p',{className:'mute'},'Kamu yang memeriksa, MetaGuard yang menuntun.')),ilus('draf')),
-    t,h('div',{className:'row',style:'justify-content:space-between;margin:10px 0 6px'},h('div',{className:'row'},n,h('button',{className:'link',onclick:()=>{if(!S.draf.trim()){pakaiContoh();return}tanya('Ganti draf dengan contoh?','Teks yang ada di kotak draf akan hilang.','Ganti dengan contoh',pakaiContoh,()=>$('draf').focus())}},'Pakai contoh'),dl),b),
-    centang(simpan,'Simpan draf di browser ini (jangan dicentang di komputer bersama)',v=>{simpan=v;if(!(tulis('draf',v?S.draf:null)))simpan=false;render()},'simpan'),
-    h('div',{style:'height:16px'}),wajah(0,'Seberapa yakin kamu dengan drafmu?')];
+function lembar(){
+  const jk=()=>kalimat(S.draf).length+' kalimat';
+  const n=h('span',{className:'hitung'},kata(S.draf)+' kata'),nk=h('span',{className:'hitung'},jk());
+  const b=h('button',{type:'button',className:'btn',disabled:kata(S.draf)<30,onclick:mulai},'Mulai periksa');
+  const dl=h('button',{type:'button',className:'link',hidden:!S.draf.trim(),onclick:()=>unduh('draf-metaguard.txt',S.draf)},'Unduh draf (.txt)');
+  const t=h('textarea',{rows:11,id:'draf',value:S.draf,placeholder:'Tempel 1 sampai 3 paragraf tugasmu di sini (minimal 30 kata).','aria-label':'Draf tugas',
+    oninput:e=>{S.draf=e.target.value;n.textContent=kata(S.draf)+' kata';nk.textContent=jk();b.disabled=kata(S.draf)<30;dl.hidden=!S.draf.trim();simpanDraf();menu()}});
+  return h('section',{className:'lembar'},
+    h('div',{className:'lembarAtas'},h('h3',{className:'label'},'Lembar naskah'),h('div',{className:'row'},
+      h('button',{type:'button',className:'btn alt kecil',onclick:()=>{if(!S.draf.trim()){pakaiContoh();return}tanya('Ganti draf dengan contoh?','Teks yang ada di kotak draf akan hilang.','Ganti dengan contoh',pakaiContoh,()=>$('draf').focus())}},'Pakai contoh'),dl)),
+    t,h('div',{className:'lembarBawah'},h('div',{className:'row'},n,nk),b),
+    h('div',{className:'lembarOpsi'},centang(simpan,'Simpan draf di browser ini (jangan dicentang di komputer bersama)',v=>{simpan=v;if(!(tulis('draf',v?S.draf:null)))simpan=false;render()},'simpan')));
 }
-function pemandangan(){
-  return svg([['rect',{width:400,height:150,fill:'#ffedc2'}],['circle',{cx:292,cy:62,r:30,fill:'#ffc97d'}],['path',{d:'M0 92Q70 48 150 88T290 84T400 72V150H0z',fill:'#b9e0d4'}],
-    ['path',{d:'M0 112Q90 76 180 112T400 100V150H0z',fill:'#7fc2b4'}],['path',{d:'M0 134Q120 108 230 134T400 126V150H0z',fill:'#3f918a'}],
-    ['circle',{cx:52,cy:126,r:7,fill:'#f7a9b8'}],['circle',{cx:74,cy:136,r:5,fill:'#fff1cf'}],['circle',{cx:348,cy:128,r:6,fill:'#f7a9b8'}]],'0 0 400 150');
+function awal(){
+  return [h('h2',{tabIndex:-1},'Drafmu'),h('p',{className:'mute'},'Kamu yang memeriksa, MetaGuard yang menuntun.'),lembar(),wajah(0,'Seberapa yakin kamu dengan drafmu?')];
+}
+let sorot=true;
+function naskahSamping(){
+  const tutup=S.step===3&&S.hide!=='banding';
+  const isi=h('div',{className:'naskahIsi'});
+  if(tutup)isi.append(h('p',{className:'mute'},'Naskah disembunyikan supaya kamu menjelaskannya dengan kata-katamu sendiri.'));
+  else{
+    let posisi=0;const t=S.draf,tanda=[];
+    if(sorot){
+      const cari=(teks,kelas)=>{let k=t.indexOf(teks);while(teks&&k>=0){tanda.push([k,k+teks.length,kelas]);k=t.indexOf(teks,k+teks.length)}};
+      S.cit.forEach(c=>cari(c.doi||c.teks,'s'));
+      S.num.filter(n=>!n.abai).forEach(n=>{const re=new RegExp('(?<![\\p{L}\\d.,/])'+n.angka.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\d/]|[.,]\\d)','gu');for(const m of t.matchAll(re))tanda.push([m.index,m.index+m[0].length,'n'])});
+    }
+    tanda.sort((a,b)=>a[0]-b[0]).forEach(([a,z,k])=>{if(a<posisi)return;isi.append(t.slice(posisi,a),h('mark',{className:k},t.slice(a,z)));posisi=z});
+    isi.append(t.slice(posisi));
+  }
+  return h('aside',{className:'lembar samping','aria-label':'Naskahmu'},h('div',{className:'lembarAtas'},h('h3',{className:'label'},'Lembar naskah'),
+    !tutup&&h('button',{type:'button',className:'btn alt kecil','data-f':'sorot','aria-pressed':String(sorot),onclick:()=>{sorot=!sorot;render()}},sorot?'Sembunyikan sorotan':'Lihat sorotan')),isi,
+    !tutup&&sorot&&h('p',{className:'legenda'},h('mark',{className:'s'},'sitasi'),' ',h('mark',{className:'n'},'angka')));
 }
 function beranda(){
-  const p=pemandangan();p.setAttribute('class','scene');p.setAttribute('preserveAspectRatio','xMidYMax slice');
   const isi=['Apakah sumbernya ada dan mendukung klaimmu?','Dari mana angkanya, dan apakah konteksnya sama?','Bisakah kamu menjelaskannya tanpa membaca ulang?','Bagian mana yang kamu percaya tanpa memeriksa?'];
-  return [h('div',{className:'hero'},p,h('div',{className:'body'},h('h1',null,'Halo! Tulisanmu sudah kamu periksa?'),h('p',null,'Empat pemeriksaan singkat sebelum tugas dikumpulkan.'),
-      h('button',{className:'btn',onclick:()=>keHal('cek')},lama||S.draf?'Lanjutkan pemeriksaan':'Mulai cek'))),
-    h('h2',{tabIndex:-1,className:'sedang'},'Empat pemeriksaan'),h('div',{className:'quick'},DIM.map((d,i)=>{const b=boleh(i+1),anak=[svg(IKON['m'+(i+1)]),h('h3',null,d.c+' · '+d.t),h('span',{className:'isiKartu'},isi[i]),h('span',{className:'status'},b?'Buka '+d.c+' →':'Terbuka berurutan dari Draf')];
-      return b?h('button',{type:'button',className:'d'+i+' buka',onclick:()=>go(i+1)},anak):h('div',{className:'d'+i+' kunci'},anak)})),
-    h('div',{className:'panel'},h('h3',null,'Latih ketelitianmu'),h('p',null,'Cari kesalahan yang sengaja ditanam di draf latihan.'),h('button',{type:'button',className:'btn alt',onclick:()=>keHal('uji')},'Buka Uji Draf'))];
+  return [h('div',{className:'hero'},
+      h('div',null,h('span',{className:'heroCap'},'Verifikasi dan audit mandiri akademik'),h('h1',null,'Cek Dulu, ',h('em',null,'Baru Kumpul.')),
+        h('p',null,'Periksa sumber, angka, dan pemahamanmu sendiri dengan Matriks MetaGuard (M1–M4) sebelum tugas dikumpulkan.'),
+        h('div',{className:'chips'},['Sitasi','Angka','Argumen','Bias AI'].map((x,i)=>h('span',{className:'d'+i},h('b',null,String(i+1)),'M'+(i+1)+' '+x)))),
+      h('div',{className:'heroAksi'},h('button',{type:'button',onclick:()=>keHal('cek')},lama||S.draf?'Lanjutkan pemeriksaan':'Mulai cek'),h('button',{type:'button',onclick:()=>keHal('uji')},'Latihan Uji Draf'))),
+    h('div',{className:'dua'},lembar(),h('section',{className:'audit'},h('h2',{tabIndex:-1,className:'sedang'},'Audit M1–M4'),
+      h('div',{className:'quick'},DIM.map((d,i)=>{const b=boleh(i+1),anak=[h('span',{className:'lencana'},d.c),h('span',{className:'teksKartu'},h('b',null,d.t),h('span',null,isi[i]),h('span',{className:'status'},b?'Buka '+d.c+' →':'Terbuka berurutan dari Draf'))];
+        return b?h('button',{type:'button',className:'d'+i+' buka',onclick:()=>go(i+1)},anak):h('div',{className:'d'+i+' kunci'},anak)}))))];
 }
 function matriks(){
   return [h('h2',{tabIndex:-1},'Tabel Matriks MetaGuard'),h('p',{className:'mute'},'Skor 1–3 diberikan sendiri untuk tiap dimensi. Tidak ada skor total.'),h('span',{className:'pil'},'Skor 1 memicu refleksi wajib'),
     h('table',{className:'matriks'},h('thead',null,h('tr',null,['Dimensi','Fokus pengecekan','Rubrik skor 1–3','Pertanyaan reflektif'].map(x=>h('th',{scope:'col'},x)))),
-      h('tbody',null,DIM.map((d,i)=>h('tr',{className:'d'+i},h('td',null,h('b',null,d.c),' '+d.t),h('td',{'data-label':'Fokus pengecekan'},d.f),
-        h('td',{'data-label':'Rubrik skor 1–3'},h('ol',null,d.r.map(r=>h('li',null,r)))),h('td',{'data-label':'Pertanyaan reflektif'},h('i',null,d.q))))))];
+      h('tbody',null,DIM.map((d,i)=>h('tr',{className:'d'+i},h('td',null,h('span',{className:'lencana'},d.c),h('b',null,d.t)),h('td',{'data-label':'Fokus pengecekan'},d.f),
+        h('td',{'data-label':'Rubrik skor 1–3'},h('ol',null,d.r.map((r,j)=>h('li',null,h('b',{className:'n'+j},String(j+1)),h('span',null,r))))),h('td',{'data-label':'Pertanyaan reflektif'},h('blockquote',null,'“'+d.q+'”'))))))];
 }
 const TUR=[
   ['Untuk apa MetaGuard?','MetaGuard menuntunmu memeriksa tulisan yang dibantu AI sebelum dikumpulkan. Kamu yang memeriksa dan memberi skor, aplikasi tidak menilai dan tidak mendeteksi tulisan buatan AI.'],
@@ -592,7 +681,9 @@ function render(){
   const f=document.activeElement&&document.activeElement.getAttribute('data-f');
   menu();
   const isi=hal==='cek'?[awal,m1,m2,m3,m4,hasil][S.step]:{beranda,uji,riwayat,profil,matriks,panduan}[hal];
-  $('main').replaceChildren(...isi().flat().filter(Boolean));
+  const bagian=isi().flat().filter(Boolean),samping=hal==='cek'&&S.step>=1&&S.step<=4;
+  $('main').replaceChildren(...(samping?[h('div',{className:'dua kerja'},naskahSamping(),h('div',null,bagian))]:bagian));
+  document.querySelector('.wrap').classList.toggle('lebar',samping||hal==='beranda'||hal==='matriks'||(hal==='cek'&&S.step===0));
   baruRefleksi=null;S.cit.forEach(c=>c.baru=false);
   const kini=hal+(hal==='cek'?S.step:hal==='uji'?U.id+String(U.kirim):0),m=$('main');
   m.classList.remove('masuk');

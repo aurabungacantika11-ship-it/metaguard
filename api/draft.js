@@ -63,7 +63,8 @@ async function panggil(topik, nama) {
 module.exports = async function draft(req, res) {
   const mulai = Date.now();
   let token = 0;
-  const jawab = (status, isi) => { catat('draft', status, mulai, token); res.status(status).json(isi); };
+  const sebab = [];
+  const jawab = (status, isi) => { catat('draft', status, mulai, token, sebab.join() || undefined); res.status(status).json(isi); };
   if (!cors(req, res)) return jawab(403, { galat: 'Asal permintaan tidak diizinkan.' });
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method === 'GET') return siap() ? jawab(200, { siap: true }) : jawab(503, { siap: false });
@@ -79,8 +80,8 @@ module.exports = async function draft(req, res) {
     const nama = [...NAMA].sort(() => crypto.randomInt(3) - 1).slice(0, 3);
     let hasil = null;
     for (let coba = 0; coba < 2 && !hasil; coba++) {
-      try { const p = await panggil(b.topic, nama); token += p.token; hasil = periksa(p.data, nama); }
-      catch (e) { hasil = null; }
+      try { const p = await panggil(b.topic, nama); token += p.token; hasil = periksa(p.data, nama); if (!hasil) sebab.push(p.data ? 'ditolak' : 'bukan-json'); }
+      catch (e) { hasil = null; sebab.push(/^gemini \d+$/.test(e.message) ? e.message : e.name); }
     }
     if (!hasil) return jawab(502, { galat: 'Draf gagal dibuat. Coba lagi.' });
     const draftId = crypto.randomUUID();

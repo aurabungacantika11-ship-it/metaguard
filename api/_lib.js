@@ -67,8 +67,9 @@ async function hitung(dasar, maks, detik) {
 }
 
 // Log hanya status, latensi, dan jumlah token. Tidak pernah isi draf atau pilihan.
-const catat = (ep, status, mulai, token) =>
-  console.log(JSON.stringify({ ep, status, ms: Date.now() - mulai, token: token || 0 }));
+// "sebab" berisi kode singkat penyebab kegagalan, tidak pernah isi.
+const catat = (ep, status, mulai, token, sebab) =>
+  console.log(JSON.stringify({ ep, status, ms: Date.now() - mulai, token: token || 0, sebab }));
 
 function badan(req) {
   try { return typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {}; }

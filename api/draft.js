@@ -30,6 +30,8 @@ function periksa(d, nama) {
   if (!k.every(x => x && teksAman(x.teks, 320) && ['tidak', ...JENIS].includes(x.salah))) return null;
   const salah = k.filter(x => x.salah !== 'tidak');
   if (salah.length < 2 || salah.length > 3 || !salah.every(x => teksAman(x.penjelasan, 400))) return null;
+  // Kalimat yang dianggap benar tidak boleh berisi klaim tegas tanpa sumber.
+  if (k.some(x => x.salah === 'tidak' && /terbukti|membuktikan|menyebabkan|penelitian menunjukkan/i.test(x.teks) && !nama.some(n => x.teks.includes(n)) && !/\b(tidak|belum|bukan)\b/i.test(x.teks))) return null;
   // Setiap "Nama (tahun)" di draf harus memakai nama rekaan dari daftar.
   for (const x of k) {
     for (const m of x.teks.matchAll(/([A-Z][\p{L}]+)(?:\s+dkk\.?)?\s*[(,]\s*(?:19|20)\d{2}\)/gu)) if (!nama.includes(m[1])) return null;
